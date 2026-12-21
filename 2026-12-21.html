@@ -1,0 +1,501 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><meta name="referrer" content="no-referrer-when-downgrade">
+<meta name="description" content="覆盖范围：12 月 20 日上午至 21 日上午（新加坡时间），另补录若干 12 月 18–19 日晚间及周末持续发酵的高价值开源发布与论文。本期参考了 Latent Space/AINews、Simon Willison&#x27;s Weblog、Hacker News、Hugging Face Daily Papers、MarkTechPost、daily.dev、Ahead of AI、TLDR AI、Hugging Face、Civitai、GitHub 与 X 等来源。">
+<meta property="og:type" content="website"><meta property="og:title" content="AI 简报 · 2026-12-21（周一）"><meta property="og:description" content="覆盖范围：12 月 20 日上午至 21 日上午（新加坡时间），另补录若干 12 月 18–19 日晚间及周末持续发酵的高价值开源发布与论文。本期参考了 Latent Space/AINews、Simon Willison&#x27;s Weblog、Hacker News、Hugging Face Daily Papers、MarkTechPost、daily.dev、Ahead of AI、TLDR AI、Hugging Face、Civitai、GitHub 与 X 等来源。">
+<title>AI 简报 · 2026-12-21（周一）</title><style>
+:root{--bg:#f7f6f3;--paper:#ffffff;--ink:#1c1b19;--mut:#6b6760;--line:#e6e2da;--soft:#f1eee8;--link:#1d4ed8;--shadow:0 1px 2px rgba(20,16,8,.04),0 8px 24px -16px rgba(20,16,8,.16);--ok-bg:#ecfdf5;--ok-fg:#047857;--ok-bd:#a7f3d0;--hv-bg:#fffbeb;--hv-fg:#b45309;--hv-bd:#fde68a;--open-bg:#eff6ff;--open-fg:#1d4ed8;--open-bd:#bfdbfe;--un-bg:#fef3c7;--un-fg:#92400e;--un-bd:#fcd34d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101114;--paper:#181a1f;--ink:#eceae5;--mut:#a19c93;--line:#2a2d34;--soft:#21242a;--link:#8ab4ff;--shadow:0 1px 2px rgba(0,0,0,.35);--ok-bg:#064e3b;--ok-fg:#6ee7b7;--ok-bd:#065f46;--hv-bg:#451a03;--hv-fg:#fcd34d;--hv-bd:#78350f;--open-bg:#172554;--open-fg:#93c5fd;--open-bd:#1e3a8a;--un-bg:#422006;--un-fg:#fde68a;--un-bd:#713f12}}
+:root[data-theme="dark"]{--bg:#101114;--paper:#181a1f;--ink:#eceae5;--mut:#a19c93;--line:#2a2d34;--soft:#21242a;--link:#8ab4ff;--shadow:0 1px 2px rgba(0,0,0,.35);--ok-bg:#064e3b;--ok-fg:#6ee7b7;--ok-bd:#065f46;--hv-bg:#451a03;--hv-fg:#fcd34d;--hv-bd:#78350f;--open-bg:#172554;--open-fg:#93c5fd;--open-bd:#1e3a8a;--un-bg:#422006;--un-fg:#fde68a;--un-bd:#713f12}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+.serif{font-family:"Noto Serif CJK SC","Songti SC","STSong",serif}
+/* header */
+header.top{padding:44px 0 26px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.eyebrow{font-size:12.5px;letter-spacing:.22em;color:var(--mut);text-transform:uppercase;margin:0}
+.top-actions{display:flex;align-items:center;gap:8px}
+.act-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13.5px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;cursor:pointer;transition:border-color .15s,color .15s}
+.act-btn:hover{border-color:var(--link);color:var(--link)}
+header.top h1{font-family:"Noto Serif CJK SC","Songti SC",serif;font-weight:900;font-size:clamp(34px,5vw,52px);line-height:1.15;margin:0;letter-spacing:.02em}
+header.top h1 .d{color:var(--mut);font-weight:700;font-size:.55em;margin-left:14px;letter-spacing:0;white-space:nowrap}
+.sub{margin:14px 0 0;color:var(--mut);font-size:15px;max-width:780px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stats span{font-size:13.5px;color:var(--mut);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 13px}
+.stats b{color:var(--ink);font-weight:700}
+.hint{margin:12px 0 0;font-size:13.5px;color:var(--mut)}
+.hint b{color:var(--link);font-weight:600}
+/* sticky nav */
+nav.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:8px;overflow-x:auto;padding-top:11px;padding-bottom:11px;scrollbar-width:none}
+nav.toc .wrap::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:14px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);white-space:nowrap}
+nav.toc a:hover{border-color:var(--a);color:var(--a)}
+nav.toc a b{font-weight:700;color:#fff;background:var(--a);border-radius:999px;min-width:21px;height:21px;display:inline-grid;place-items:center;font-size:11.5px;padding:0 6px}
+/* toolbar */
+.toolbar-wrap{padding:18px 0 0}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.search-box{flex:1 1 220px;min-width:180px;position:relative}
+.search-box input{width:100%;font:inherit;font-size:14.5px;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);outline:none}
+.search-box input:focus{border-color:var(--link)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fbtn{font:inherit;font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:all .15s}
+.fbtn:hover{border-color:var(--link);color:var(--link)}
+.fbtn.on{background:var(--link);border-color:var(--link);color:#fff;font-weight:600}
+:root[data-theme="dark"] .fbtn.on{color:#0b1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fbtn.on{color:#0b1220}}
+.fmeta{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:13px;color:var(--mut)}
+.fclear{font:inherit;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--link);cursor:pointer;display:none}
+.fclear.show{display:inline-block}
+.empty-state{display:none;text-align:center;padding:56px 20px;color:var(--mut);font-size:15.5px}
+.empty-state.show{display:block}
+/* sections */
+section.sec{padding:48px 0 8px}
+section.sec.hidden{display:none}
+.sechead{display:flex;align-items:baseline;gap:14px;margin-bottom:26px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sechead .n{font-family:"Noto Serif CJK SC",serif;font-weight:900;font-size:21px;color:var(--a)}
+.sechead h2{font-family:"Noto Serif CJK SC","Songti SC",serif;font-weight:900;font-size:28px;margin:0;line-height:1.2}
+.sechead .en{font-size:11.5px;letter-spacing:.22em;color:var(--mut)}
+.sechead .cnt{margin-left:auto;font-size:13.5px;color:var(--mut);white-space:nowrap}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+/* item card */
+.item{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:border-color .2s,box-shadow .2s}
+.item.hidden{display:none}
+.item:hover{border-color:color-mix(in srgb,var(--a) 45%,var(--line))}
+.mlink{display:block;cursor:pointer;text-decoration:none}
+.media{position:relative;overflow:hidden;background:var(--soft);aspect-ratio:16/9;display:block}
+.media img{width:100%;height:100%;object-fit:cover;display:block}
+.media.pt{background:#121316}
+.media .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(20px) brightness(.65) saturate(1.2);transform:scale(1.16)}
+.media .fg{position:relative;width:100%;height:100%;object-fit:contain}
+.credit{position:absolute;right:10px;bottom:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.58);padding:2px 8px;border-radius:4px}
+.play{position:absolute;left:10px;top:10px;font-size:11.5px;color:#fff;background:rgba(0,0,0,.62);padding:3px 10px;border-radius:999px}
+/* compact fallback cover (no duplicate title) */
+.media.is-cover{aspect-ratio:auto;height:78px}
+.cover{position:relative;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 22px;color:#fff;background:radial-gradient(110% 130% at 100% 0%,var(--b) 0%,transparent 58%),linear-gradient(135deg,var(--a),color-mix(in srgb,var(--a) 55%,#000))}
+.cv-row{display:flex;flex-direction:column;gap:2px;position:relative;z-index:1}
+.cv-k{font-size:11px;letter-spacing:.26em;opacity:.88;font-weight:600}
+.cv-host{font-size:13px;opacity:.92;font-weight:500}
+.cv-i{font-size:40px;opacity:.26;line-height:1}
+.body{padding:22px 26px 24px;display:flex;flex-direction:column;flex:1}
+.kicker{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--mut);margin-bottom:8px}
+.kicker .num{font-weight:700;color:var(--a);font-variant-numeric:tabular-nums}
+.kicker .cat{color:var(--a);font-weight:600}
+.kicker .dt{padding-left:10px;border-left:1px solid var(--line)}
+.item h3{font-family:"Noto Serif CJK SC","Songti SC",serif;font-weight:800;font-size:21px;line-height:1.42;margin:0 0 10px}
+.tl{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--link) 45%,transparent);text-decoration-thickness:1.5px;text-underline-offset:5px;transition:color .15s}
+.tl:hover,.item:hover .tl{color:var(--link);text-decoration-color:var(--link)}
+.tl:focus-visible,.btn:focus-visible,.mlink:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+/* tags */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tag{display:inline-flex;align-items:center;font-size:12px;line-height:1.25;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--mut);font-weight:600}
+.tag.colab-ok{background:var(--ok-bg);color:var(--ok-fg);border-color:var(--ok-bd)}
+.tag.colab-heavy{background:var(--hv-bg);color:var(--hv-fg);border-color:var(--hv-bd)}
+.tag.colab-api{background:var(--soft);color:var(--mut);border-color:var(--line)}
+.tag.open{background:var(--open-bg);color:var(--open-fg);border-color:var(--open-bd)}
+.tag.uncensored{background:var(--un-bg);color:var(--un-fg);border-color:var(--un-bd)}
+.item p{margin:0 0 14px;font-size:15.5px;line-height:1.8;color:color-mix(in srgb,var(--ink) 86%,var(--mut))}
+/* evaluation callout */
+.eval{margin:0 0 18px;padding:10px 14px;border-radius:10px;background:var(--soft);border-left:3px solid var(--a);font-size:14px;line-height:1.68;color:color-mix(in srgb,var(--ink) 90%,var(--mut));display:flex;gap:8px;align-items:baseline}
+.eval-lbl{flex:none;font-size:11.5px;font-weight:800;color:var(--a);letter-spacing:.08em;padding:1px 6px;border-radius:4px;background:color-mix(in srgb,var(--a) 12%,transparent)}
+/* source buttons */
+.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:7px 15px;border-radius:10px;text-decoration:none;font-size:14px;line-height:1.3;background:var(--link);color:#fff;border:1.5px solid var(--link);transition:filter .15s,background .15s}
+.btn .bl{font-weight:700}
+.btn .bs{opacity:.88;font-weight:500}
+.btn .bs:before{content:"·";margin-right:7px;opacity:.7}
+.btn .ba{font-size:15px;line-height:1}
+.btn:hover{filter:brightness(1.08);text-decoration:none}
+.btn.alt{background:transparent;color:var(--link);border-color:color-mix(in srgb,var(--link) 45%,var(--line))}
+.btn.alt:hover{background:color-mix(in srgb,var(--link) 9%,transparent);filter:none}
+:root[data-theme="dark"] .btn{color:#0b1220}
+:root[data-theme="dark"] .btn.alt{color:var(--link)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0b1220}:root:not([data-theme="light"]) .btn.alt{color:var(--link)}}
+/* lead card — full-bleed left image, zero letterbox */
+.item.lead{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:stretch}
+.item.lead .mlink{height:100%;display:block}
+.item.lead .media{aspect-ratio:auto;height:100%;min-height:340px;width:100%}
+.item.lead .media.is-cover{height:100%;min-height:240px}
+.item.lead .media img{width:100%;height:100%;object-fit:cover}
+.item.lead .media.pt img.fg{object-fit:contain}
+.item.lead .body{padding:32px 36px;justify-content:center}
+.item.lead h3{font-size:27px;line-height:1.36}
+.item.lead p{font-size:16.5px}
+/* orphan wide card on desktop — no awkward empty hole */
+.item.wide{grid-column:1 / -1}
+.item.wide-photo{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);align-items:stretch}
+.item.wide-photo .mlink{height:100%;display:block}
+.item.wide-photo .media{aspect-ratio:auto;height:100%;min-height:260px;width:100%}
+.item.wide-photo .body{padding:26px 32px;justify-content:center}
+/* footer & back-to-top */
+footer{margin:64px 0 0;border-top:1px solid var(--line);padding:26px 0 46px;color:var(--mut);font-size:13.5px;text-align:center}
+footer a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+#backTop{position:fixed;right:20px;bottom:22px;z-index:30;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:13.5px;font-weight:600;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.15);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+#backTop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+#backTop:hover{border-color:var(--link);color:var(--link)}
+@media (max-width:900px){
+ .list{grid-template-columns:1fr;gap:24px}
+ .item.lead,.item.wide-photo{grid-template-columns:1fr}
+ .item.lead .media,.item.wide-photo .media{aspect-ratio:16/9;min-height:0;height:auto}
+ .item.lead .body,.item.wide-photo .body{padding:24px 26px}
+}
+@media (max-width:600px){
+ body{font-size:15.5px}
+ .wrap{padding:0 16px}
+ header.top{padding:28px 0 18px}
+ header.top h1 .d{display:block;margin:6px 0 0}
+ /* single-row horizontal scroll sticky nav — never blocks section titles */
+ nav.toc .wrap{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-top:9px;padding-bottom:9px;gap:7px}
+ nav.toc a{font-size:13.5px;padding:6px 11px}
+ .toolbar{padding:10px 12px;gap:8px}
+ .fmeta{margin-left:0;width:100%;justify-content:space-between}
+ section.sec{padding:36px 0 4px}
+ .sechead{margin-bottom:20px;gap:10px;flex-wrap:wrap}
+ .sechead h2{font-size:23px}
+ .sechead .en{display:none}
+ .list{gap:20px}
+ .media{aspect-ratio:16/9}
+ .media.is-cover{height:68px}
+ .body{padding:18px 18px 20px}
+ .item h3{font-size:19.5px}
+ .item p{font-size:15.5px;line-height:1.78}
+ .item.lead .body{padding:20px 18px 22px}
+ .item.lead h3{font-size:22px}
+ .item.lead p{font-size:15.5px}
+ .btn{min-height:42px;padding:8px 13px;font-size:14px}
+ #backTop{right:14px;bottom:16px;padding:8px 12px}
+}
+</style></head><body>
+<header class="top wrap">
+<div class="topbar"><p class="eyebrow">News · AI Daily Briefing</p>
+<div class="top-actions"><a class="act-btn" href="archive.html">往期归档</a><button type="button" class="act-btn" id="themeBtn">☾ 深色</button></div></div>
+<h1 class="serif">AI 简报<span class="d">2026-12-21 （周一）</span></h1>
+<p class="sub">覆盖范围：12 月 20 日上午至 21 日上午（新加坡时间），另补录若干 12 月 18–19 日晚间及周末持续发酵的高价值开源发布与论文。本期参考了 Latent Space/AINews、Simon Willison&#x27;s Weblog、Hacker News、Hugging Face Daily Papers、MarkTechPost、daily.dev、Ahead of AI、TLDR AI、Hugging Face、Civitai、GitHub 与 X 等来源。</p>
+<div class="stats"><span>共 <b>23</b> 条</span><span>Colab 可跑 <b>15</b> 条</span><span>板块 <b>6</b> 个</span></div>
+<p class="hint">每条的<b>图片、标题</b>和<b>「查看原文 ↗」按钮</b>都可以点击，在当前页面打开来源页面。</p></header>
+<nav class="toc" aria-label="板块导航"><div class="wrap"><a href="#s0" style="--a:#c2410c"><b>5</b>AI 前沿动态</a><a href="#s1" style="--a:#1d4ed8"><b>3</b>开源文字和推理模型</a><a href="#s2" style="--a:#be185d"><b>6</b>生图、生视频与视频理解</a><a href="#s3" style="--a:#0f766e"><b>3</b>语音、向量和 RAG</a><a href="#s4" style="--a:#a16207"><b>3</b>无审查和消融模型</a><a href="#s5" style="--a:#4338ca"><b>3</b>Coding Agent 与开发工具</a></div></nav>
+<div class="toolbar-wrap wrap"><div class="toolbar">
+<div class="search-box"><input type="search" id="q" placeholder="搜索模型、关键词、来源…" aria-label="搜索简报条目"></div>
+<div class="filters" role="group" aria-label="快捷筛选">
+<button type="button" class="fbtn on" data-f="all">全部</button>
+<button type="button" class="fbtn" data-f="colab">Colab 可跑</button>
+<button type="button" class="fbtn" data-f="open">开源权重</button>
+<button type="button" class="fbtn" data-f="uncensored">无审查/消融</button>
+</div>
+<div class="fmeta"><span id="matchCnt">显示 23 / 23 条</span><button type="button" class="fclear" id="fclear">清空筛选</button></div>
+</div></div>
+<main class="wrap"><section class="sec" id="s0" style="--a:#c2410c"><div class="sechead"><span class="n">01</span><h2>AI 前沿动态</h2><span class="en">AI FRONTIER</span><span class="cnt">5 条</span></div>
+<div class="list"><article class="item lead" style="--a:#c2410c" data-colab="0" data-open="0" data-uncensored="0" data-search="openai 宣称攻克千禧年难题 bsd 秩猜想：公开超 2,500 页证明与 lean 形式化文件 openai 在 github 公开 4 篇总计逾 2,500 页手稿及配套 lean 形式化验证文件（由 alphaxiv 索引并登上 hn 热榜 377 赞），宣称证明了有理数域上椭圆曲线的 birch and swinnerton-dyer（bsd）秩等式猜想，成为继 anthropic 近期宣称攻克黎曼猜想之后的又一次前沿 ai 数学声明；目前仍待数学界独立同行评审与 lean 验证复核。 ai 辅助形式化数学证明正快速逼近顶级难题，值得持续跟进 lean 验证脚本的社区复核进展；偏前沿科研观察，无直接部署产物。 ai 前沿动态 colab：论文关注 前沿研究 数学推理 alphaxiv the verge">
+<a class="mlink" href="https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture"><div class="media"><img src="assets/2026-12-21/item-01.webp" alt="OpenAI 宣称攻克千禧年难题 BSD 秩猜想：公开超 2,500 页证明与 Lean 形式化文件" width="1200" height="624" loading="eager" fetchpriority="high"><span class="credit">图源 · theverge.com</span></div></a>
+<div class="body">
+<div class="kicker"><span class="num">头条</span><span class="cat">AI 前沿动态</span><span class="dt">12-20</span></div>
+<h3><a class="tl" href="https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture">OpenAI 宣称攻克千禧年难题 BSD 秩猜想：公开超 2,500 页证明与 Lean 形式化文件</a></h3>
+<div class="tags"><span class="tag colab-api">Colab：论文关注</span><span class="tag plain">前沿研究</span><span class="tag plain">数学推理</span></div>
+<p>OpenAI 在 GitHub 公开 4 篇总计逾 2,500 页手稿及配套 Lean 形式化验证文件（由 alphaXiv 索引并登上 HN 热榜 377 赞），宣称证明了有理数域上椭圆曲线的 Birch and Swinnerton-Dyer（BSD）秩等式猜想，成为继 Anthropic 近期宣称攻克黎曼猜想之后的又一次前沿 AI 数学声明；目前仍待数学界独立同行评审与 Lean 验证复核。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">AI 辅助形式化数学证明正快速逼近顶级难题，值得持续跟进 Lean 验证脚本的社区复核进展；偏前沿科研观察，无直接部署产物。</span></div>
+<div class="btns"><a class="btn" href="https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture"><span class="bl">查看原文</span><span class="bs">alphaXiv</span><span class="ba" aria-hidden="true">↗</span></a><a class="btn alt" href="https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem"><span class="bl">另见</span><span class="bs">The Verge</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article><article class="item" style="--a:#c2410c" data-colab="0" data-open="0" data-uncensored="0" data-search="google research 推出 model specializer：面向领域专家的自主 agent 模型微调系统 google research 发布实验性自主 agent 研究系统 model specializer（arxiv:2612.25603），让领域专家通过自然语言自动完成数据检查、评测指标选择，并在提示词优化与微调（实测覆盖 gemma 3 4b it、medgemma 1.5 4b it 与 gemini 3.1 flash lite）之间决策，在 5 项核心任务中 76% 的运行取得了留出集收益。 其数据校验与微调/提示词自动路由护栏设计极具工程参考价值，适合做垂直小模型定制时借鉴；目前为研究系统与论文，尚未放出完整开源代码。 ai 前沿动态 colab：论文关注 agent 微调 自动优化 google research arxiv marktechpost">
+<a class="mlink" href="https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/"><div class="media pt"><img class="bg" src="assets/2026-12-21/item-02.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="assets/2026-12-21/item-02.webp" alt="Google Research 推出 Model Specializer：面向领域专家的自主 Agent 模型微调系统" width="960" height="720" loading="lazy" decoding="async"><span class="credit">图源 · marktechpost.com</span></div></a>
+<div class="body">
+<div class="kicker"><span class="num">02</span><span class="cat">AI 前沿动态</span><span class="dt">12-19</span></div>
+<h3><a class="tl" href="https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/">Google Research 推出 Model Specializer：面向领域专家的自主 Agent 模型微调系统</a></h3>
+<div class="tags"><span class="tag colab-api">Colab：论文关注</span><span class="tag plain">Agent 微调</span><span class="tag plain">自动优化</span></div>
+<p>Google Research 发布实验性自主 Agent 研究系统 Model Specializer（arXiv:2612.25603），让领域专家通过自然语言自动完成数据检查、评测指标选择，并在提示词优化与微调（实测覆盖 Gemma 3 4B IT、MedGemma 1.5 4B IT 与 Gemini 3.1 Flash Lite）之间决策，在 5 项核心任务中 76% 的运行取得了留出集收益。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">其数据校验与微调/提示词自动路由护栏设计极具工程参考价值，适合做垂直小模型定制时借鉴；目前为研究系统与论文，尚未放出完整开源代码。</span></div>
+<div class="btns"><a class="btn" href="https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/"><span class="bl">查看原文</span><span class="bs">Google Research</span><span class="ba" aria-hidden="true">↗</span></a><a class="btn alt" href="https://arxiv.org/abs/2612.25603"><span class="bl">另见</span><span class="bs">arXiv</span><span class="ba" aria-hidden="true">↗</span></a><a class="btn alt" href="https://www.marktechpost.com/2026/12/19/oogle-research-model-specializer-agentic-llm-fine-tuning/"><span class="bl">另见</span><span class="bs">MarkTechPost</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article><article class="item" style="--a:#c2410c" data-colab="0" data-open="0" data-uncensored="0" data-search="安全研究员披露 gemini 网页端实时泄露任意用户对话标题与 id 漏洞 独立安全研究员 paul koeck 发文披露（hn 474 赞），在测试 gemini.google.com 时发现无需用户 id、会话链接甚至无需登录 google 账号，即可通过实时推送接口接收到其他用户的 gemini 聊天 id 与标题更新，暴露出消费级 ai 对话产品在实时消息推送鉴权上的隔离隐患。 提醒开发者在构建多租户 ai 聊天或 agent 实时流式推送时务必严格校验订阅鉴权，同时也提醒避免在云端对话标题中暴露敏感项目信息。 ai 前沿动态 colab：不适用 ai 安全 隐私漏洞 paul koeck">
+<a class="mlink" href="https://paul.koeck.dev/writeups/gemini-chat-titles"><div class="media"><img src="assets/2026-12-21/item-03.webp" alt="安全研究员披露 Gemini 网页端实时泄露任意用户对话标题与 ID 漏洞" width="960" height="504" loading="lazy" decoding="async"><span class="credit">图源 · paul.koeck.dev</span></div></a>
+<div class="body">
+<div class="kicker"><span class="num">03</span><span class="cat">AI 前沿动态</span><span class="dt">12-20</span></div>
+<h3><a class="tl" href="https://paul.koeck.dev/writeups/gemini-chat-titles">安全研究员披露 Gemini 网页端实时泄露任意用户对话标题与 ID 漏洞</a></h3>
+<div class="tags"><span class="tag colab-api">Colab：不适用</span><span class="tag plain">AI 安全</span><span class="tag plain">隐私漏洞</span></div>
+<p>独立安全研究员 Paul Koeck 发文披露（HN 474 赞），在测试 gemini.google.com 时发现无需用户 ID、会话链接甚至无需登录 Google 账号，即可通过实时推送接口接收到其他用户的 Gemini 聊天 ID 与标题更新，暴露出消费级 AI 对话产品在实时消息推送鉴权上的隔离隐患。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">提醒开发者在构建多租户 AI 聊天或 Agent 实时流式推送时务必严格校验订阅鉴权，同时也提醒避免在云端对话标题中暴露敏感项目信息。</span></div>
+<div class="btns"><a class="btn" href="https://paul.koeck.dev/writeups/gemini-chat-titles"><span class="bl">查看原文</span><span class="bs">Paul Koeck</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article><article class="item" style="--a:#c2410c" data-colab="0" data-open="0" data-uncensored="0" data-search="anthropic 预训练禁令风波升级：社区推出 robotic 屏蔽工具登顶 hn 1,396 赞 继 anthropic 宣布自下一代 opus 起限制 llm 预训练研究后，开发者反弹在周末进一步发酵：开源屏蔽工具 lexuge/robotic（用于拦截已知 anthropic 来源网段访问网站）在 hn 收获近 1,400 赞，社区同步在 github 发起抗议并推动更多团队将日常工作流向开源权重与多供应商路由迁移。 闭源厂商政策收紧正在实质性加速开发者向自托管开源模型与可替换 api 架构迁移，建议关键 agent 流程保持模型层解耦。 ai 前沿动态 colab：不适用 开源社区 行业动态 github hacker news">
+<a class="mlink" href="https://github.com/LEXUGE/robotic"><div class="media is-cover"><div class="cover" style="--a:#c2410c;--b:#fb923c"><div class="cv-row"><span class="cv-k">AI FRONTIER</span><span class="cv-host">github.com</span></div><span class="cv-i" aria-hidden="true">◆</span></div></div></a>
+<div class="body">
+<div class="kicker"><span class="num">04</span><span class="cat">AI 前沿动态</span><span class="dt">12-20</span></div>
+<h3><a class="tl" href="https://github.com/LEXUGE/robotic">Anthropic 预训练禁令风波升级：社区推出 Robotic 屏蔽工具登顶 HN 1,396 赞</a></h3>
+<div class="tags"><span class="tag colab-api">Colab：不适用</span><span class="tag plain">开源社区</span><span class="tag plain">行业动态</span></div>
+<p>继 Anthropic 宣布自下一代 Opus 起限制 LLM 预训练研究后，开发者反弹在周末进一步发酵：开源屏蔽工具 LEXUGE/robotic（用于拦截已知 Anthropic 来源网段访问网站）在 HN 收获近 1,400 赞，社区同步在 GitHub 发起抗议并推动更多团队将日常工作流向开源权重与多供应商路由迁移。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">闭源厂商政策收紧正在实质性加速开发者向自托管开源模型与可替换 API 架构迁移，建议关键 Agent 流程保持模型层解耦。</span></div>
+<div class="btns"><a class="btn" href="https://github.com/LEXUGE/robotic"><span class="bl">查看原文</span><span class="bs">GitHub</span><span class="ba" aria-hidden="true">↗</span></a><a class="btn alt" href="https://news.ycombinator.com/item?id=50968353"><span class="bl">另见</span><span class="bs">Hacker News</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article><article class="item" style="--a:#c2410c" data-colab="0" data-open="0" data-uncensored="0" data-search="apple 开源 flint 基准：283 个 3d 沉浸式物理谜题评测具身流体智力 apple ai/ml 研究团队登上 hf daily papers 并开源 apple-aiml-research/ml-flint，构建包含 283 个第一人称 3d 物理谜题的评测基准 flint，专门检验多模态与具身智能体在陌生三维环境中推断物理因果关系与可操作结构的能力。 高质量的多模态空间推理与具身交互评测套件，适合用来检验新一代 vlm 在真实 3d 环境下的泛化能力而非死记硬背。 ai 前沿动态 colab：论文关注 开源代码 具身智能 hugging face papers github">
+<a class="mlink" href="https://huggingface.co/papers/2612.29393"><div class="media"><img src="assets/2026-12-21/item-05.webp" alt="Apple 开源 Flint 基准：283 个 3D 沉浸式物理谜题评测具身流体智力" width="960" height="504" loading="lazy" decoding="async"><span class="credit">图源 · apple-aiml-research.github.io</span></div></a>
+<div class="body">
+<div class="kicker"><span class="num">05</span><span class="cat">AI 前沿动态</span><span class="dt">12-19</span></div>
+<h3><a class="tl" href="https://huggingface.co/papers/2612.29393">Apple 开源 Flint 基准：283 个 3D 沉浸式物理谜题评测具身流体智力</a></h3>
+<div class="tags"><span class="tag colab-api">Colab：论文关注</span><span class="tag open">开源代码</span><span class="tag plain">具身智能</span></div>
+<p>Apple AI/ML 研究团队登上 HF Daily Papers 并开源 apple-aiml-research/ml-flint，构建包含 283 个第一人称 3D 物理谜题的评测基准 Flint，专门检验多模态与具身智能体在陌生三维环境中推断物理因果关系与可操作结构的能力。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">高质量的多模态空间推理与具身交互评测套件，适合用来检验新一代 VLM 在真实 3D 环境下的泛化能力而非死记硬背。</span></div>
+<div class="btns"><a class="btn" href="https://huggingface.co/papers/2612.29393"><span class="bl">查看原文</span><span class="bs">Hugging Face Papers</span><span class="ba" aria-hidden="true">↗</span></a><a class="btn alt" href="https://github.com/apple-aiml-research/ml-flint"><span class="bl">另见</span><span class="bs">GitHub</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article></div></section><section class="sec" id="s1" style="--a:#1d4ed8"><div class="sechead"><span class="n">02</span><h2>开源文字和推理模型</h2><span class="en">OPEN LLM &amp; REASONING</span><span class="cnt">3 条</span></div>
+<div class="list"><article class="item" style="--a:#1d4ed8" data-colab="1" data-open="1" data-uncensored="0" data-search="sandflow 开源 dust 9b：基于 qwen3.5-9b 的图文生成 3d cad 代码模型 hugging face 热门榜前列（429 赞、3,570 下载）的 sandflow/dust-research-v1-9b 基于 qwen/qwen3.5-9b 微调，定位为图像/文本到 3d 编程资产生成模型，支持直接输出可执行的 3d/cad 构建代码来生成机械零件、载具与日常物体；完整权重为 18.82gb safetensors（cc-by-nc-4.0），4-bit 量化后约 6gb 显存即可运行。 非常实用且轻量的新开源垂直模型，在 colab t4（4-bit）或 l4（bf16/fp8）上即可直接部署实测，对 3d 打印零件原型与参数化建模场景尤为友好；注意非商业许可限制。 开源文字和推理模型 colab：t4/l4 可跑 开源权重 3d/cad 代码 hugging face 项目主页">
+<a class="mlink" href="https://huggingface.co/Sandflow/dust-research-v1-9b"><div class="media pt"><img class="bg" src="assets/2026-12-21/item-06.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="assets/2026-12-21/item-06.webp" alt="Sandflow 开源 Dust 9B：基于 Qwen3.5-9B 的图文生成 3D CAD 代码模型" width="960" height="329" loading="lazy" decoding="async"><span class="credit">图源 · huggingface.co</span></div></a>
+<div class="body">
+<div class="kicker"><span class="num">06</span><span class="cat">开源文字和推理模型</span><span class="dt">12-19</span></div>
+<h3><a class="tl" href="https://huggingface.co/Sandflow/dust-research-v1-9b">Sandflow 开源 Dust 9B：基于 Qwen3.5-9B 的图文生成 3D CAD 代码模型</a></h3>
+<div class="tags"><span class="tag colab-ok">Colab：T4/L4 可跑</span><span class="tag open">开源权重</span><span class="tag plain">3D/CAD 代码</span></div>
+<p>Hugging Face 热门榜前列（429 赞、3,570 下载）的 Sandflow/dust-research-v1-9b 基于 Qwen/Qwen3.5-9B 微调，定位为图像/文本到 3D 编程资产生成模型，支持直接输出可执行的 3D/CAD 构建代码来生成机械零件、载具与日常物体；完整权重为 18.82GB safetensors（CC-BY-NC-4.0），4-bit 量化后约 6GB 显存即可运行。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">非常实用且轻量的新开源垂直模型，在 Colab T4（4-bit）或 L4（BF16/FP8）上即可直接部署实测，对 3D 打印零件原型与参数化建模场景尤为友好；注意非商业许可限制。</span></div>
+<div class="btns"><a class="btn" href="https://huggingface.co/Sandflow/dust-research-v1-9b"><span class="bl">查看原文</span><span class="bs">Hugging Face</span><span class="ba" aria-hidden="true">↗</span></a><a class="btn alt" href="https://sandflow.ai/dust/"><span class="bl">另见</span><span class="bs">项目主页</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article><article class="item" style="--a:#1d4ed8" data-colab="1" data-open="0" data-uncensored="0" data-search="joint discrete diffusion：联合离散扩散语言模型开源实现登上 hf papers hugging face daily papers 收录论文《joint discrete diffusion》并开源官方代码仓库 yhsure/joint-discrete-diffusion，探索通过联合离散扩散建模提升非自回归文本生成的并行解码质量与可控性，为扩散式 llm 提供了新的可复现实验基线。 非自回归扩散语言模型是当前提升长文本并行生成速度的热门路线，代码适合在 colab l4/a100 上跑小规模训练与采样对比实验。 开源文字和推理模型 colab：l4/a100 可跑 开源代码 扩散语言模型 hugging face papers github">
+<a class="mlink" href="https://huggingface.co/papers/2612.29437"><div class="media is-cover"><div class="cover" style="--a:#1d4ed8;--b:#60a5fa"><div class="cv-row"><span class="cv-k">OPEN LLM &amp; REASONING</span><span class="cv-host">huggingface.co</span></div><span class="cv-i" aria-hidden="true">▲</span></div></div></a>
+<div class="body">
+<div class="kicker"><span class="num">07</span><span class="cat">开源文字和推理模型</span><span class="dt">12-19</span></div>
+<h3><a class="tl" href="https://huggingface.co/papers/2612.29437">Joint Discrete Diffusion：联合离散扩散语言模型开源实现登上 HF Papers</a></h3>
+<div class="tags"><span class="tag colab-ok">Colab：L4/A100 可跑</span><span class="tag open">开源代码</span><span class="tag plain">扩散语言模型</span></div>
+<p>Hugging Face Daily Papers 收录论文《Joint Discrete Diffusion》并开源官方代码仓库 yhsure/joint-discrete-diffusion，探索通过联合离散扩散建模提升非自回归文本生成的并行解码质量与可控性，为扩散式 LLM 提供了新的可复现实验基线。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">非自回归扩散语言模型是当前提升长文本并行生成速度的热门路线，代码适合在 Colab L4/A100 上跑小规模训练与采样对比实验。</span></div>
+<div class="btns"><a class="btn" href="https://huggingface.co/papers/2612.29437"><span class="bl">查看原文</span><span class="bs">Hugging Face Papers</span><span class="ba" aria-hidden="true">↗</span></a><a class="btn alt" href="https://github.com/yhsure/joint-discrete-diffusion"><span class="bl">另见</span><span class="bs">GitHub</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article><article class="item wide wide-photo" style="--a:#1d4ed8" data-colab="1" data-open="0" data-uncensored="0" data-search="meta 开源 parry：面向多轮对话安全的对抗自博弈训练框架 facebook research 论文《playing the long game: adversarial self-play for multi-turn safety》登上 hf daily papers 并开源 facebookresearch/parry，利用对抗自博弈机制自动挖掘并加固开源 llm 在多轮长对话中的越狱与安全薄弱点。 对自托管开源模型或垂直 agent 做多轮红队测试和鲁棒性微调很有实用价值，可在 colab l4/a100 上结合 7b–9b 模型跑小批量自博弈验证。 开源文字和推理模型 colab：l4/a100 可跑 开源代码 对齐训练 hugging face papers github">
+<a class="mlink" href="https://huggingface.co/papers/2612.23707"><div class="media pt"><img class="bg" src="assets/2026-12-21/item-08.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="assets/2026-12-21/item-08.webp" alt="Meta 开源 Parry：面向多轮对话安全的对抗自博弈训练框架" width="960" height="720" loading="lazy" decoding="async"><span class="credit">图源 · huggingface.co</span></div></a>
+<div class="body">
+<div class="kicker"><span class="num">08</span><span class="cat">开源文字和推理模型</span><span class="dt">12-19</span></div>
+<h3><a class="tl" href="https://huggingface.co/papers/2612.23707">Meta 开源 Parry：面向多轮对话安全的对抗自博弈训练框架</a></h3>
+<div class="tags"><span class="tag colab-ok">Colab：L4/A100 可跑</span><span class="tag open">开源代码</span><span class="tag plain">对齐训练</span></div>
+<p>Facebook Research 论文《Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety》登上 HF Daily Papers 并开源 facebookresearch/parry，利用对抗自博弈机制自动挖掘并加固开源 LLM 在多轮长对话中的越狱与安全薄弱点。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">对自托管开源模型或垂直 Agent 做多轮红队测试和鲁棒性微调很有实用价值，可在 Colab L4/A100 上结合 7B–9B 模型跑小批量自博弈验证。</span></div>
+<div class="btns"><a class="btn" href="https://huggingface.co/papers/2612.23707"><span class="bl">查看原文</span><span class="bs">Hugging Face Papers</span><span class="ba" aria-hidden="true">↗</span></a><a class="btn alt" href="https://github.com/facebookresearch/parry"><span class="bl">另见</span><span class="bs">GitHub</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article></div></section><section class="sec" id="s2" style="--a:#be185d"><div class="sechead"><span class="n">03</span><h2>生图、生视频与视频理解</h2><span class="en">IMAGE &amp; VIDEO</span><span class="cnt">6 条</span></div>
+<div class="list"><article class="item" style="--a:#be185d" data-colab="0" data-open="0" data-uncensored="0" data-search="字节跳动 seedance 2.6 上线 byteplus api 与 videogen：支持 4k、30 秒多镜头生视频 字节跳动旗下新一代视频生成模型 seedance 2.6 正式登陆 byteplus api 及 videogen 在线视频编辑平台，支持最高 4k 分辨率、单次生成最长 30 秒多镜头视频，并允许输入多达 50 个参考素材（图片或视频），大幅强化高动态动作与电影级光影一致性。 在长时长（30 秒）与多参考资产一致性方面迈出一大步，适合商业短视频与分镜剪辑工作流；目前仅提供云端 api 与在线平台调用，无开源权重。 生图、生视频与视频理解 colab：仅 api/云端 生视频 多镜头生成 globenewswire coai 规格解析">
+<a class="mlink" href="https://www.globenewswire.com/news-release/2026/12/20/3424836/0/en/seedance-2-6-now-in-videogen.html"><div class="media is-cover"><div class="cover" style="--a:#be185d;--b:#f472b6"><div class="cv-row"><span class="cv-k">IMAGE &amp; VIDEO</span><span class="cv-host">globenewswire.com</span></div><span class="cv-i" aria-hidden="true">✿</span></div></div></a>
+<div class="body">
+<div class="kicker"><span class="num">09</span><span class="cat">生图、生视频与视频理解</span><span class="dt">12-20</span></div>
+<h3><a class="tl" href="https://www.globenewswire.com/news-release/2026/12/20/3424836/0/en/seedance-2-6-now-in-videogen.html">字节跳动 Seedance 2.6 上线 BytePlus API 与 VideoGen：支持 4K、30 秒多镜头生视频</a></h3>
+<div class="tags"><span class="tag colab-api">Colab：仅 API/云端</span><span class="tag plain">生视频</span><span class="tag plain">多镜头生成</span></div>
+<p>字节跳动旗下新一代视频生成模型 Seedance 2.6 正式登陆 BytePlus API 及 VideoGen 在线视频编辑平台，支持最高 4K 分辨率、单次生成最长 30 秒多镜头视频，并允许输入多达 50 个参考素材（图片或视频），大幅强化高动态动作与电影级光影一致性。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">在长时长（30 秒）与多参考资产一致性方面迈出一大步，适合商业短视频与分镜剪辑工作流；目前仅提供云端 API 与在线平台调用，无开源权重。</span></div>
+<div class="btns"><a class="btn" href="https://www.globenewswire.com/news-release/2026/12/20/3424836/0/en/seedance-2-6-now-in-videogen.html"><span class="bl">查看原文</span><span class="bs">GlobeNewswire</span><span class="ba" aria-hidden="true">↗</span></a><a class="btn alt" href="https://ai.codigital.co.jp/en/news/seedance-2-6/"><span class="bl">另见</span><span class="bs">CoAI 规格解析</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article><article class="item" style="--a:#be185d" data-colab="1" data-open="1" data-uncensored="0" data-search="apple 开源 flito：单图转 3d 高斯泼溅模型登顶 hf 趋势榜第二 apple 在 hugging face 开源 apple/flito（648 赞、趋势榜第 2），支持图像到 3d gaussian splatting（3dgs）重建，在 objaverse 与 objaverse-xl 上训练并原生兼容 apple mlx 生态，仓库完整体积约 33.52gb（apple amlr 协议）。 单图生成高质量 3dgs 资产的重磅开源模型，mac apple silicon 用户可直接走 mlx 路线，colab 端因模型体积较大建议使用 a100 80gb 环境部署。 生图、生视频与视频理解 colab：a100 80gb 可跑 开源权重 图生 3d hugging face">
+<a class="mlink" href="https://huggingface.co/apple/FLiTo"><div class="media is-cover"><div class="cover" style="--a:#be185d;--b:#f472b6"><div class="cv-row"><span class="cv-k">IMAGE &amp; VIDEO</span><span class="cv-host">huggingface.co</span></div><span class="cv-i" aria-hidden="true">✿</span></div></div></a>
+<div class="body">
+<div class="kicker"><span class="num">10</span><span class="cat">生图、生视频与视频理解</span><span class="dt">12-19</span></div>
+<h3><a class="tl" href="https://huggingface.co/apple/FLiTo">Apple 开源 FLiTo：单图转 3D 高斯泼溅模型登顶 HF 趋势榜第二</a></h3>
+<div class="tags"><span class="tag colab-ok">Colab：A100 80GB 可跑</span><span class="tag open">开源权重</span><span class="tag plain">图生 3D</span></div>
+<p>Apple 在 Hugging Face 开源 apple/FLiTo（648 赞、趋势榜第 2），支持图像到 3D Gaussian Splatting（3DGS）重建，在 Objaverse 与 Objaverse-XL 上训练并原生兼容 Apple MLX 生态，仓库完整体积约 33.52GB（Apple AMLR 协议）。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">单图生成高质量 3DGS 资产的重磅开源模型，Mac Apple Silicon 用户可直接走 MLX 路线，Colab 端因模型体积较大建议使用 A100 80GB 环境部署。</span></div>
+<div class="btns"><a class="btn" href="https://huggingface.co/apple/FLiTo"><span class="bl">查看原文</span><span class="bs">Hugging Face</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article><article class="item" style="--a:#be185d" data-colab="1" data-open="0" data-uncensored="0" data-search="phystate：从 rgb 视频预测物理一致 4d 潜空间世界模型（含代码） hugging face daily papers 收录论文 phystate 并开放项目仓库 yuqunw/phystate，不再直接逐像素预测未来帧，而是基于预训练视觉编码器构建紧凑 4d 潜空间，直接预测物体在三维空间中的位置、速度与碰撞轨迹，提升视频世界模型的物理真实感。 从像素预测转向物理 4d 潜空间建模的新思路，对视频生成物理一致性与机器人世界模型研究有直接参考价值。 生图、生视频与视频理解 colab：l4/a100 可跑 开源代码 4d 世界模型 hugging face papers github">
+<a class="mlink" href="https://huggingface.co/papers/2612.28870"><div class="media is-cover"><div class="cover" style="--a:#be185d;--b:#f472b6"><div class="cv-row"><span class="cv-k">IMAGE &amp; VIDEO</span><span class="cv-host">huggingface.co</span></div><span class="cv-i" aria-hidden="true">✿</span></div></div></a>
+<div class="body">
+<div class="kicker"><span class="num">11</span><span class="cat">生图、生视频与视频理解</span><span class="dt">12-19</span></div>
+<h3><a class="tl" href="https://huggingface.co/papers/2612.28870">PhyState：从 RGB 视频预测物理一致 4D 潜空间世界模型（含代码）</a></h3>
+<div class="tags"><span class="tag colab-ok">Colab：L4/A100 可跑</span><span class="tag open">开源代码</span><span class="tag plain">4D 世界模型</span></div>
+<p>Hugging Face Daily Papers 收录论文 PhyState 并开放项目仓库 yuqunw/PhyState，不再直接逐像素预测未来帧，而是基于预训练视觉编码器构建紧凑 4D 潜空间，直接预测物体在三维空间中的位置、速度与碰撞轨迹，提升视频世界模型的物理真实感。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">从像素预测转向物理 4D 潜空间建模的新思路，对视频生成物理一致性与机器人世界模型研究有直接参考价值。</span></div>
+<div class="btns"><a class="btn" href="https://huggingface.co/papers/2612.28870"><span class="bl">查看原文</span><span class="bs">Hugging Face Papers</span><span class="ba" aria-hidden="true">↗</span></a><a class="btn alt" href="https://github.com/yuqunw/PhyState"><span class="bl">另见</span><span class="bs">GitHub</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article><article class="item" style="--a:#be185d" data-colab="1" data-open="1" data-uncensored="0" data-search="retro ghibli style (porco rosso) moss image 复古吉卜力画风 lora 更新 civitai 当日热门二次元画风 lora（累计 5,154 下载）发布基于 moss image 底座的 moss v1 版本（138.5mb，触发词 ghibli style），主打《红猪》风格复古手绘颗粒感与柔和色调，配合 moss sft + turbo distill lora 仅需 4–5 步即可出 1024×1536 高清二次元插画。 体积极小（138.5mb）且配合 4–5 步加速方案出图极快，非常适合在 colab 免费 t4 上搭 comfyui 批量生成复古手绘风二次元插画。 生图、生视频与视频理解 colab：t4 免费版可跑 开源权重 二次元 lora civitai">
+<a class="mlink" href="https://civitai.com/models/1153088"><div class="media pt"><img class="bg" src="assets/2026-12-21/item-12.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="assets/2026-12-21/item-12.webp" alt="Retro Ghibli style (Porco Rosso) MOSS Image 复古吉卜力画风 LoRA 更新" width="640" height="960" loading="lazy" decoding="async"><span class="credit">图源 · civitai.com</span></div></a>
+<div class="body">
+<div class="kicker"><span class="num">12</span><span class="cat">生图、生视频与视频理解</span><span class="dt">12-20</span></div>
+<h3><a class="tl" href="https://civitai.com/models/1153088">Retro Ghibli style (Porco Rosso) MOSS Image 复古吉卜力画风 LoRA 更新</a></h3>
+<div class="tags"><span class="tag colab-ok">Colab：T4 免费版可跑</span><span class="tag open">开源权重</span><span class="tag plain">二次元 LoRA</span></div>
+<p>Civitai 当日热门二次元画风 LoRA（累计 5,154 下载）发布基于 MOSS Image 底座的 Moss v1 版本（138.5MB，触发词 ghibli style），主打《红猪》风格复古手绘颗粒感与柔和色调，配合 MOSS SFT + Turbo Distill LoRA 仅需 4–5 步即可出 1024×1536 高清二次元插画。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">体积极小（138.5MB）且配合 4–5 步加速方案出图极快，非常适合在 Colab 免费 T4 上搭 ComfyUI 批量生成复古手绘风二次元插画。</span></div>
+<div class="btns"><a class="btn" href="https://civitai.com/models/1153088"><span class="bl">查看原文</span><span class="bs">Civitai</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article><article class="item" style="--a:#be185d" data-colab="1" data-open="1" data-uncensored="0" data-search="steins;gate 阿万音铃羽（amane suzuha）v3.0 anima 二次元角色 lora 更新 civitai 当日热门二次元角色 lora（累计 1,753 下载）推出基于 anima 底座的 v3.0 anima 版本（仅 22mb），针对《命运石之门》阿万音铃羽双麻花辫与经典运动外套造型精细微调，轻量化体积便于在 colab 上与其他画风 lora 组合混用。 22mb 超轻量 anima 角色 lora，t4 免费版即可流畅跑图，角色特征还原稳定；偏单一角色专精，适合与通用画风 lora 叠加使用。 生图、生视频与视频理解 colab：t4 免费版可跑 开源权重 二次元 lora civitai">
+<a class="mlink" href="https://civitai.com/models/1258281"><div class="media pt"><img class="bg" src="assets/2026-12-21/item-13.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="assets/2026-12-21/item-13.webp" alt="STEINS;GATE 阿万音铃羽（amane suzuha）v3.0 Anima 二次元角色 LoRA 更新" width="720" height="960" loading="lazy" decoding="async"><span class="credit">图源 · civitai.com</span></div></a>
+<div class="body">
+<div class="kicker"><span class="num">13</span><span class="cat">生图、生视频与视频理解</span><span class="dt">12-20</span></div>
+<h3><a class="tl" href="https://civitai.com/models/1258281">STEINS;GATE 阿万音铃羽（amane suzuha）v3.0 Anima 二次元角色 LoRA 更新</a></h3>
+<div class="tags"><span class="tag colab-ok">Colab：T4 免费版可跑</span><span class="tag open">开源权重</span><span class="tag plain">二次元 LoRA</span></div>
+<p>Civitai 当日热门二次元角色 LoRA（累计 1,753 下载）推出基于 Anima 底座的 v3.0 anima 版本（仅 22MB），针对《命运石之门》阿万音铃羽双麻花辫与经典运动外套造型精细微调，轻量化体积便于在 Colab 上与其他画风 LoRA 组合混用。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">22MB 超轻量 Anima 角色 LoRA，T4 免费版即可流畅跑图，角色特征还原稳定；偏单一角色专精，适合与通用画风 LoRA 叠加使用。</span></div>
+<div class="btns"><a class="btn" href="https://civitai.com/models/1258281"><span class="bl">查看原文</span><span class="bs">Civitai</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article><article class="item" style="--a:#be185d" data-colab="1" data-open="0" data-uncensored="0" data-search="motion-speed-mmh3-slider 视频变速 lora 与 score to screen v9.2（yue2 × minimax h3）mv 工作流更新 civitai 当日 minimax h3 生态两项高频更新同步上线：仅 1.6mb 的动作速度滑块 lora motion-speed-mmh3-slider（累计 8,845 下载）新增 global fast-forward v1.0 用于直接控制生成视频的全局运动节奏；同日发布的 score to screen v9.2（yue2 × minimax h3，2,045 下载）支持一句话同步生成歌曲与 mv、时间轴拖拽剪辑并直接导出至 davinci resolve。 极速滑块 lora 与一站式音画 mv 工作流大幅降低 minimax h3 出片调参成本，搭配量化底座在 colab t4/l4 上即可直接试玩。 生图、生视频与视频理解 colab：t4/l4 可跑 comfyui 工作流 生视频 motion-speed lora score to screen v9.2">
+<a class="mlink" href="https://civitai.com/models/2985458"><div class="media pt"><img class="bg" src="assets/2026-12-21/item-14.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="assets/2026-12-21/item-14.webp" alt="Motion-Speed-MMH3-SLIDER 视频变速 LoRA 与 Score to Screen v9.2（YuE2 × MiniMax H3）MV 工作流更新" width="960" height="267" loading="lazy" decoding="async"><span class="credit">图源 · civitai.com</span></div></a>
+<div class="body">
+<div class="kicker"><span class="num">14</span><span class="cat">生图、生视频与视频理解</span><span class="dt">12-20</span></div>
+<h3><a class="tl" href="https://civitai.com/models/2985458">Motion-Speed-MMH3-SLIDER 视频变速 LoRA 与 Score to Screen v9.2（YuE2 × MiniMax H3）MV 工作流更新</a></h3>
+<div class="tags"><span class="tag colab-ok">Colab：T4/L4 可跑</span><span class="tag plain">ComfyUI 工作流</span><span class="tag plain">生视频</span></div>
+<p>Civitai 当日 MiniMax H3 生态两项高频更新同步上线：仅 1.6MB 的动作速度滑块 LoRA Motion-Speed-MMH3-SLIDER（累计 8,845 下载）新增 Global Fast-Forward V1.0 用于直接控制生成视频的全局运动节奏；同日发布的 Score to Screen v9.2（YuE2 × MiniMax H3，2,045 下载）支持一句话同步生成歌曲与 MV、时间轴拖拽剪辑并直接导出至 DaVinci Resolve。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">极速滑块 LoRA 与一站式音画 MV 工作流大幅降低 MiniMax H3 出片调参成本，搭配量化底座在 Colab T4/L4 上即可直接试玩。</span></div>
+<div class="btns"><a class="btn" href="https://civitai.com/models/2985458"><span class="bl">查看原文</span><span class="bs">Motion-Speed LoRA</span><span class="ba" aria-hidden="true">↗</span></a><a class="btn alt" href="https://civitai.com/models/2975051"><span class="bl">另见</span><span class="bs">Score to Screen v9.2</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article></div></section><section class="sec" id="s3" style="--a:#0f766e"><div class="sechead"><span class="n">04</span><h2>语音、向量和 RAG</h2><span class="en">SPEECH · EMBEDDING · RAG</span><span class="cnt">3 条</span></div>
+<div class="list"><article class="item" style="--a:#0f766e" data-colab="1" data-open="1" data-uncensored="0" data-search="fish audio 开源 realtime1-mini-thinker 与 atd：中英双语全双工实时语音推理 moe 模型 fish audio 在 hugging face 持续热传的 fishaudio/realtime1-mini-thinker（464 赞、2,030 下载，总权重 72.36gb）基于 qwen3.5-35b-a3b 与 qwen3-omni-30b-a3b-captioner 构建，支持中英双语端到端全双工语音推理，并配套开源轻量话轮检测模型 fishaudio/realtime1-mini-atd（314 赞），适合搭建低延迟实时语音 agent。 目前少见的中英双语开源全双工语音推理 + 话轮检测完整组合；完整 bf16 权重约 72gb，需 colab a100 80gb 运行，而配套 atd 话轮检测模型非常轻量可单独集成。 语音、向量和 rag colab：a100 80gb 可跑 开源权重 实时语音 realtime1-mini-thinker realtime1-mini-atd">
+<a class="mlink" href="https://huggingface.co/fishaudio/realtime1-mini-thinker"><div class="media is-cover"><div class="cover" style="--a:#0f766e;--b:#2dd4bf"><div class="cv-row"><span class="cv-k">SPEECH · EMBEDDING · RAG</span><span class="cv-host">huggingface.co</span></div><span class="cv-i" aria-hidden="true">●</span></div></div></a>
+<div class="body">
+<div class="kicker"><span class="num">15</span><span class="cat">语音、向量和 RAG</span><span class="dt">12-19</span></div>
+<h3><a class="tl" href="https://huggingface.co/fishaudio/realtime1-mini-thinker">Fish Audio 开源 Realtime1-Mini-Thinker 与 ATD：中英双语全双工实时语音推理 MoE 模型</a></h3>
+<div class="tags"><span class="tag colab-ok">Colab：A100 80GB 可跑</span><span class="tag open">开源权重</span><span class="tag plain">实时语音</span></div>
+<p>Fish Audio 在 Hugging Face 持续热传的 fishaudio/realtime1-mini-thinker（464 赞、2,030 下载，总权重 72.36GB）基于 Qwen3.5-35B-A3B 与 Qwen3-Omni-30B-A3B-Captioner 构建，支持中英双语端到端全双工语音推理，并配套开源轻量话轮检测模型 fishaudio/realtime1-mini-atd（314 赞），适合搭建低延迟实时语音 Agent。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">目前少见的中英双语开源全双工语音推理 + 话轮检测完整组合；完整 BF16 权重约 72GB，需 Colab A100 80GB 运行，而配套 ATD 话轮检测模型非常轻量可单独集成。</span></div>
+<div class="btns"><a class="btn" href="https://huggingface.co/fishaudio/realtime1-mini-thinker"><span class="bl">查看原文</span><span class="bs">Realtime1-Mini-Thinker</span><span class="ba" aria-hidden="true">↗</span></a><a class="btn alt" href="https://huggingface.co/fishaudio/realtime1-mini-atd"><span class="bl">另见</span><span class="bs">Realtime1-Mini-ATD</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article><article class="item" style="--a:#0f766e" data-colab="1" data-open="1" data-uncensored="0" data-search="ace-music 开源 ace-music-v1-flash：基于 qwen3.5-2b 与 looped transformer 的多语种音乐生成模型 hugging face 音频趋势榜高热开源模型 ace-music/ace-music-v1-flash（1,282 赞、1.17 万下载）基于 qwen3.5-2b-base 并引入 looped transformer 结构，支持中、英、日、韩等 30 种语言的歌曲与配乐生成；仓库自带 fp8（2.53gb）、int8 与 int4（1.95gb）语言模型量化权重，搭配 5.88gb dit 与 0.72gb 解码器，单卡即可轻松推理。 本期最值得在 colab 免费 t4 上试玩的音频开源模型，int4/fp8 组合显存门槛极低且多语种人声歌曲表现亮眼，适合短视频配乐与 ai 翻唱实验。 语音、向量和 rag colab：t4 免费版可跑 开源权重 音乐生成 hugging face">
+<a class="mlink" href="https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"><div class="media"><img src="assets/2026-12-21/item-16.webp" alt="ACE-Music 开源 ACE-Music-V1-Flash：基于 Qwen3.5-2B 与 Looped Transformer 的多语种音乐生成模型" width="960" height="676" loading="lazy" decoding="async"><span class="credit">图源 · huggingface.co</span></div></a>
+<div class="body">
+<div class="kicker"><span class="num">16</span><span class="cat">语音、向量和 RAG</span><span class="dt">12-19</span></div>
+<h3><a class="tl" href="https://huggingface.co/ACE-Music/ACE-Music-V1-Flash">ACE-Music 开源 ACE-Music-V1-Flash：基于 Qwen3.5-2B 与 Looped Transformer 的多语种音乐生成模型</a></h3>
+<div class="tags"><span class="tag colab-ok">Colab：T4 免费版可跑</span><span class="tag open">开源权重</span><span class="tag plain">音乐生成</span></div>
+<p>Hugging Face 音频趋势榜高热开源模型 ACE-Music/ACE-Music-V1-Flash（1,282 赞、1.17 万下载）基于 Qwen3.5-2B-Base 并引入 Looped Transformer 结构，支持中、英、日、韩等 30 种语言的歌曲与配乐生成；仓库自带 FP8（2.53GB）、INT8 与 INT4（1.95GB）语言模型量化权重，搭配 5.88GB DiT 与 0.72GB 解码器，单卡即可轻松推理。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">本期最值得在 Colab 免费 T4 上试玩的音频开源模型，INT4/FP8 组合显存门槛极低且多语种人声歌曲表现亮眼，适合短视频配乐与 AI 翻唱实验。</span></div>
+<div class="btns"><a class="btn" href="https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"><span class="bl">查看原文</span><span class="bs">Hugging Face</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article><article class="item wide wide-cover" style="--a:#0f766e" data-colab="1" data-open="1" data-uncensored="0" data-search="bharatgen 开源 param2-embedding-1.4b：apache 2.0 多语种 1.4b 检索向量模型 hugging face 特征提取趋势榜新晋开源向量模型 bharatgenai/param2-embedding-1.4b（apache 2.0 协议，单文件 safetensors 仅 3.21gb，兼容 vllm），主打多语种与印度语系密集检索，在 hugging face 页面一键同意门控条款后即可下载，显存开销极低。 3.21gb 体积在 colab 免费 t4 上即可高吞吐跑 rag 向量化与检索实验，尤其适合跨境多语种（含南亚市场）文档索引场景。 语音、向量和 rag colab：t4 免费版可跑 开源权重 向量/rag hugging face">
+<a class="mlink" href="https://huggingface.co/bharatgenai/Param2-Embedding-1.4B"><div class="media is-cover"><div class="cover" style="--a:#0f766e;--b:#2dd4bf"><div class="cv-row"><span class="cv-k">SPEECH · EMBEDDING · RAG</span><span class="cv-host">huggingface.co</span></div><span class="cv-i" aria-hidden="true">●</span></div></div></a>
+<div class="body">
+<div class="kicker"><span class="num">17</span><span class="cat">语音、向量和 RAG</span><span class="dt">12-19</span></div>
+<h3><a class="tl" href="https://huggingface.co/bharatgenai/Param2-Embedding-1.4B">BharatGen 开源 Param2-Embedding-1.4B：Apache 2.0 多语种 1.4B 检索向量模型</a></h3>
+<div class="tags"><span class="tag colab-ok">Colab：T4 免费版可跑</span><span class="tag open">开源权重</span><span class="tag plain">向量/RAG</span></div>
+<p>Hugging Face 特征提取趋势榜新晋开源向量模型 bharatgenai/Param2-Embedding-1.4B（Apache 2.0 协议，单文件 safetensors 仅 3.21GB，兼容 vLLM），主打多语种与印度语系密集检索，在 Hugging Face 页面一键同意门控条款后即可下载，显存开销极低。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">3.21GB 体积在 Colab 免费 T4 上即可高吞吐跑 RAG 向量化与检索实验，尤其适合跨境多语种（含南亚市场）文档索引场景。</span></div>
+<div class="btns"><a class="btn" href="https://huggingface.co/bharatgenai/Param2-Embedding-1.4B"><span class="bl">查看原文</span><span class="bs">Hugging Face</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article></div></section><section class="sec" id="s4" style="--a:#a16207"><div class="sechead"><span class="n">05</span><h2>无审查和消融模型</h2><span class="en">UNCENSORED &amp; ABLITERATED</span><span class="cnt">3 条</span></div>
+<div class="list"><article class="item" style="--a:#a16207" data-colab="1" data-open="1" data-uncensored="1" data-search="gemma-4-26b-a4b-it-uncensored-orca-gguf：gemma 4 26b moe 多模态无审查量化版（含视觉 mmproj） 社区基于 orcarouter/gemma-4-26b-a4b-it-uncensored-fp8（源自 google/gemma-4-26b-a4b-it，25.23b 总参 / 4b 激活 moe）发布最新 llama.cpp / ollama 兼容 gguf 量化（765 下载），实核仓库提供 q4_k_l（17.51gb）与 q8_0（26.86gb）两档权重，并完整保留 mmproj-f16.gguf（1.19gb）多模态视觉投影与 mtp-q8_0.gguf（0.46gb）多 token 预测模块。 兼具 4b 低激活高速推理、视觉多模态与无审查特性的实用 moe 量化包；q4_k_l + mmproj 合计约 18.7gb，colab l4（24gb）或 a100 可流畅运行，t4 16gb 需部分 offload 到内存。 无审查和消融模型 colab：l4/a100 可跑 开源权重 无审查/消融 hugging face">
+<a class="mlink" href="https://huggingface.co/kymizutani/Gemma-4-26B-A4B-it-Uncensored-Orca-GGUF"><div class="media is-cover"><div class="cover" style="--a:#a16207;--b:#facc15"><div class="cv-row"><span class="cv-k">UNCENSORED &amp; ABLITERATED</span><span class="cv-host">huggingface.co</span></div><span class="cv-i" aria-hidden="true">◇</span></div></div></a>
+<div class="body">
+<div class="kicker"><span class="num">18</span><span class="cat">无审查和消融模型</span><span class="dt">12-21</span></div>
+<h3><a class="tl" href="https://huggingface.co/kymizutani/Gemma-4-26B-A4B-it-Uncensored-Orca-GGUF">Gemma-4-26B-A4B-it-Uncensored-Orca-GGUF：Gemma 4 26B MoE 多模态无审查量化版（含视觉 mmproj）</a></h3>
+<div class="tags"><span class="tag colab-ok">Colab：L4/A100 可跑</span><span class="tag open">开源权重</span><span class="tag uncensored">无审查/消融</span></div>
+<p>社区基于 orcarouter/Gemma-4-26B-A4B-it-Uncensored-FP8（源自 google/gemma-4-26B-A4B-it，25.23B 总参 / 4B 激活 MoE）发布最新 llama.cpp / Ollama 兼容 GGUF 量化（765 下载），实核仓库提供 Q4_K_L（17.51GB）与 Q8_0（26.86GB）两档权重，并完整保留 mmproj-F16.gguf（1.19GB）多模态视觉投影与 mtp-Q8_0.gguf（0.46GB）多 token 预测模块。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">兼具 4B 低激活高速推理、视觉多模态与无审查特性的实用 MoE 量化包；Q4_K_L + mmproj 合计约 18.7GB，Colab L4（24GB）或 A100 可流畅运行，T4 16GB 需部分 offload 到内存。</span></div>
+<div class="btns"><a class="btn" href="https://huggingface.co/kymizutani/Gemma-4-26B-A4B-it-Uncensored-Orca-GGUF"><span class="bl">查看原文</span><span class="bs">Hugging Face</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article><article class="item" style="--a:#a16207" data-colab="0" data-open="1" data-uncensored="1" data-search="qwen3.8-27b-uncensored-heretic-native-mtp-preserved-v2-nvfp4-basalt：保留原生 mtp 与视觉塔的单文件消融包 社区基于 llmfan46/qwen3.8-27b-uncensored-heretic-native-mtp-preserved-v2（源自 qwen3.8-27b 稠密 27b 模型，apache 2.0，默认开启 thinking 推理）打包发布面向 basalt 推理引擎的 nvfp4 单文件版本（实核总大小 21.15gb），内置原生多 token 预测（mtp）块、视觉编码器与 dflash 2 投机解码草稿器；需 nvidia blackwell 架构显卡支持原生 nvfp4。 把消融权重、mtp 与投机解码草稿器整合进单文件的高效形态，适合拥有 rtx 5090 / b200 等 blackwell 硬件的玩家；常规 colab t4/l4/a100 无法跑原生 nvfp4。 无审查和消融模型 colab：需多卡/大内存 开源权重 无审查/消融 hugging face">
+<a class="mlink" href="https://huggingface.co/L3Digital/Qwen3.8-27B-Uncensored-Heretic-Native-MTP-Preserved-v2-NVFP4-Basalt"><div class="media is-cover"><div class="cover" style="--a:#a16207;--b:#facc15"><div class="cv-row"><span class="cv-k">UNCENSORED &amp; ABLITERATED</span><span class="cv-host">huggingface.co</span></div><span class="cv-i" aria-hidden="true">◇</span></div></div></a>
+<div class="body">
+<div class="kicker"><span class="num">19</span><span class="cat">无审查和消融模型</span><span class="dt">12-21</span></div>
+<h3><a class="tl" href="https://huggingface.co/L3Digital/Qwen3.8-27B-Uncensored-Heretic-Native-MTP-Preserved-v2-NVFP4-Basalt">Qwen3.8-27B-Uncensored-Heretic-Native-MTP-Preserved-v2-NVFP4-Basalt：保留原生 MTP 与视觉塔的单文件消融包</a></h3>
+<div class="tags"><span class="tag colab-heavy">Colab：需多卡/大内存</span><span class="tag open">开源权重</span><span class="tag uncensored">无审查/消融</span></div>
+<p>社区基于 llmfan46/Qwen3.8-27B-Uncensored-Heretic-Native-MTP-Preserved-v2（源自 Qwen3.8-27B 稠密 27B 模型，Apache 2.0，默认开启 Thinking 推理）打包发布面向 Basalt 推理引擎的 NVFP4 单文件版本（实核总大小 21.15GB），内置原生多 token 预测（MTP）块、视觉编码器与 DFlash 2 投机解码草稿器；需 NVIDIA Blackwell 架构显卡支持原生 NVFP4。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">把消融权重、MTP 与投机解码草稿器整合进单文件的高效形态，适合拥有 RTX 5090 / B200 等 Blackwell 硬件的玩家；常规 Colab T4/L4/A100 无法跑原生 NVFP4。</span></div>
+<div class="btns"><a class="btn" href="https://huggingface.co/L3Digital/Qwen3.8-27B-Uncensored-Heretic-Native-MTP-Preserved-v2-NVFP4-Basalt"><span class="bl">查看原文</span><span class="bs">Hugging Face</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article><article class="item wide wide-photo" style="--a:#a16207" data-colab="0" data-open="0" data-uncensored="1" data-search="compute.cheap 上线 812 tok/s 无审查 deepseek v4.1 flash 1214 api（hn 468 赞） 面向消融版 deepseek-v4.1-flash-1214（1m 上下文）的极速托管推理服务 compute.cheap 登上 hacker news 热门（468 赞），输出吞吐高达 812 tok/s，定价低至输入 $0.0938 / 百万 token（缓存输入 $0.003）、输出 $0.375 / 百万 token，支持高频低成本调用无审查长上下文推理。 本地显存不足以拉起完整 deepseek v4.1 flash 消融权重时的极佳平替 api，812 tok/s 速度非常适合做高并发 agent 批处理与长文档测试。 无审查和消融模型 colab：仅 api/云端 无审查/消融 高速推理 compute.cheap">
+<a class="mlink" href="https://compute.cheap/models/deepseek-v4-1-flash"><div class="media"><img src="assets/2026-12-21/item-20.webp" alt="Compute.cheap 上线 812 tok/s 无审查 DeepSeek V4.1 Flash 1214 API（HN 468 赞）" width="960" height="504" loading="lazy" decoding="async"><span class="credit">图源 · compute.cheap</span></div></a>
+<div class="body">
+<div class="kicker"><span class="num">20</span><span class="cat">无审查和消融模型</span><span class="dt">12-20</span></div>
+<h3><a class="tl" href="https://compute.cheap/models/deepseek-v4-1-flash">Compute.cheap 上线 812 tok/s 无审查 DeepSeek V4.1 Flash 1214 API（HN 468 赞）</a></h3>
+<div class="tags"><span class="tag colab-api">Colab：仅 API/云端</span><span class="tag uncensored">无审查/消融</span><span class="tag plain">高速推理</span></div>
+<p>面向消融版 DeepSeek-V4.1-Flash-1214（1M 上下文）的极速托管推理服务 Compute.cheap 登上 Hacker News 热门（468 赞），输出吞吐高达 812 tok/s，定价低至输入 $0.0938 / 百万 token（缓存输入 $0.003）、输出 $0.375 / 百万 token，支持高频低成本调用无审查长上下文推理。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">本地显存不足以拉起完整 DeepSeek V4.1 Flash 消融权重时的极佳平替 API，812 tok/s 速度非常适合做高并发 Agent 批处理与长文档测试。</span></div>
+<div class="btns"><a class="btn" href="https://compute.cheap/models/deepseek-v4-1-flash"><span class="bl">查看原文</span><span class="bs">Compute.cheap</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article></div></section><section class="sec" id="s5" style="--a:#4338ca"><div class="sechead"><span class="n">06</span><h2>Coding Agent 与开发工具</h2><span class="en">CODING AGENTS &amp; DEV TOOLS</span><span class="cnt">3 条</span></div>
+<div class="list"><article class="item" style="--a:#4338ca" data-colab="1" data-open="0" data-uncensored="0" data-search="mcp python sdk 发布 v2.4.0：内置 oauth 客户端、agent skills 支持与中间件扩展 model context protocol 官方 python sdk 推出 v2.4.0 重大更新（pip install mcp==2.4.0），内置开箱即用的客户端 oauth 认证（mcp.client.oauth，支持 cli 浏览器登录、web oauthapp 与持久化令牌存储）、实验性 agent skills 协议支持、自定义协议方法扩展与中间件机制，并新增 python 3.15 支持（停止支持 python 3.10）。 自建 python mcp server/client 与 agent 技能扩展时建议直接升级，内置 oauth 客户端大幅省去了手工处理登录回调和令牌刷新的样板代码。 coding agent 与开发工具 colab：免费 cpu 可跑 开源工具 mcp / agent github release">
+<a class="mlink" href="https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0"><div class="media is-cover"><div class="cover" style="--a:#4338ca;--b:#818cf8"><div class="cv-row"><span class="cv-k">CODING AGENTS &amp; DEV TOOLS</span><span class="cv-host">github.com</span></div><span class="cv-i" aria-hidden="true">▣</span></div></div></a>
+<div class="body">
+<div class="kicker"><span class="num">21</span><span class="cat">Coding Agent 与开发工具</span><span class="dt">12-19</span></div>
+<h3><a class="tl" href="https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0">MCP Python SDK 发布 v2.4.0：内置 OAuth 客户端、Agent Skills 支持与中间件扩展</a></h3>
+<div class="tags"><span class="tag colab-ok">Colab：免费 CPU 可跑</span><span class="tag plain">开源工具</span><span class="tag plain">MCP / Agent</span></div>
+<p>Model Context Protocol 官方 Python SDK 推出 v2.4.0 重大更新（pip install mcp==2.4.0），内置开箱即用的客户端 OAuth 认证（mcp.client.oauth，支持 CLI 浏览器登录、Web OAuthApp 与持久化令牌存储）、实验性 Agent Skills 协议支持、自定义协议方法扩展与中间件机制，并新增 Python 3.15 支持（停止支持 Python 3.10）。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">自建 Python MCP Server/Client 与 Agent 技能扩展时建议直接升级，内置 OAuth 客户端大幅省去了手工处理登录回调和令牌刷新的样板代码。</span></div>
+<div class="btns"><a class="btn" href="https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0"><span class="bl">查看原文</span><span class="bs">GitHub Release</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article><article class="item" style="--a:#4338ca" data-colab="1" data-open="0" data-uncensored="0" data-search="simon willison 发布 `&lt;datasette-lite&gt;` web component：零后端在浏览器直接跑 sqlite/datasette simon willison 在 datasette advent 第 20 天推出 &lt;datasette-lite&gt; 自定义 web 组件，基于 pyodide/webassembly 将完整 datasette 数据探索与 sql 查询界面封装为单标签前端组件，开发者无需后端服务器即可在静态页面或 agent 报告中嵌入交互式数据集分析。 非常适合配合静态站或 ai 生成的数据报告使用，一行 html 标签就能让读者在本地浏览器直接执行 sql 筛选和透视。 coding agent 与开发工具 colab：免费 cpu 可跑 开源工具 webassembly simon willison&#x27;s weblog">
+<a class="mlink" href="https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/"><div class="media"><img src="assets/2026-12-21/item-22.webp" alt="Simon Willison 发布 `&lt;datasette-lite&gt;` Web Component：零后端在浏览器直接跑 SQLite/Datasette" width="960" height="540" loading="lazy" decoding="async"><span class="credit">图源 · simonwillison.net</span></div></a>
+<div class="body">
+<div class="kicker"><span class="num">22</span><span class="cat">Coding Agent 与开发工具</span><span class="dt">12-20</span></div>
+<h3><a class="tl" href="https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/">Simon Willison 发布 `&lt;datasette-lite&gt;` Web Component：零后端在浏览器直接跑 SQLite/Datasette</a></h3>
+<div class="tags"><span class="tag colab-ok">Colab：免费 CPU 可跑</span><span class="tag plain">开源工具</span><span class="tag plain">WebAssembly</span></div>
+<p>Simon Willison 在 Datasette Advent 第 20 天推出 &lt;datasette-lite&gt; 自定义 Web 组件，基于 Pyodide/WebAssembly 将完整 Datasette 数据探索与 SQL 查询界面封装为单标签前端组件，开发者无需后端服务器即可在静态页面或 Agent 报告中嵌入交互式数据集分析。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">非常适合配合静态站或 AI 生成的数据报告使用，一行 HTML 标签就能让读者在本地浏览器直接执行 SQL 筛选和透视。</span></div>
+<div class="btns"><a class="btn" href="https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/"><span class="bl">查看原文</span><span class="bs">Simon Willison&#x27;s Weblog</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article><article class="item wide wide-cover" style="--a:#4338ca" data-colab="1" data-open="0" data-uncensored="0" data-search="iskierka：面向合成数据生成的专用编程语言登上 hn 开源项目 wojfil/iskierka 登上 hacker news 热门，定位为专门用于结构化合成数据生成的领域特定编程语言（dsl），适合在模型微调、rag 评测集构造与 agent 仿真测试中以声明式规则批量生成可控测试数据。 相比手写 python 脚本或纯靠 llm 随机吐数据，用声明式 dsl 生成结构化合成样本更可控且可复现，适合做微调数据管道补充工具。 coding agent 与开发工具 colab：免费 cpu 可跑 开源工具 合成数据 github">
+<a class="mlink" href="https://github.com/wojfil/iskierka"><div class="media is-cover"><div class="cover" style="--a:#4338ca;--b:#818cf8"><div class="cv-row"><span class="cv-k">CODING AGENTS &amp; DEV TOOLS</span><span class="cv-host">github.com</span></div><span class="cv-i" aria-hidden="true">▣</span></div></div></a>
+<div class="body">
+<div class="kicker"><span class="num">23</span><span class="cat">Coding Agent 与开发工具</span><span class="dt">12-20</span></div>
+<h3><a class="tl" href="https://github.com/wojfil/iskierka">Iskierka：面向合成数据生成的专用编程语言登上 HN</a></h3>
+<div class="tags"><span class="tag colab-ok">Colab：免费 CPU 可跑</span><span class="tag plain">开源工具</span><span class="tag plain">合成数据</span></div>
+<p>开源项目 wojfil/iskierka 登上 Hacker News 热门，定位为专门用于结构化合成数据生成的领域特定编程语言（DSL），适合在模型微调、RAG 评测集构造与 Agent 仿真测试中以声明式规则批量生成可控测试数据。</p>
+<div class="eval"><span class="eval-lbl">评估</span><span class="eval-txt">相比手写 Python 脚本或纯靠 LLM 随机吐数据，用声明式 DSL 生成结构化合成样本更可控且可复现，适合做微调数据管道补充工具。</span></div>
+<div class="btns"><a class="btn" href="https://github.com/wojfil/iskierka"><span class="bl">查看原文</span><span class="bs">GitHub</span><span class="ba" aria-hidden="true">↗</span></a></div>
+</div></article></div></section><div class="empty-state" id="emptyState">没有匹配的条目，试试切换筛选条件或清空关键词。</div></main>
+<footer><div class="wrap">共 23 条 · 由 News 整理 · 图片取自各条原文来源页面 · <a href="archive.html">查看往期归档</a></div></footer>
+<button type="button" id="backTop" aria-label="返回顶部">↑ 顶部</button>
+<script>
+(function(){
+  var root = document.documentElement;
+  var nav = document.querySelector('nav.toc');
+  function syncOffset(){
+    if (!nav) return;
+    root.style.scrollPaddingTop = (nav.offsetHeight + 16) + 'px';
+  }
+  syncOffset();
+  window.addEventListener('resize', syncOffset);
+  window.addEventListener('load', syncOffset);
+  if (typeof ResizeObserver !== 'undefined' && nav) new ResizeObserver(syncOffset).observe(nav);
+
+  // Theme toggle
+  var tbtn = document.getElementById('themeBtn');
+  var saved = null;
+  try { saved = localStorage.getItem('ai-digest-theme'); } catch(e){}
+  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  function currentTheme(){
+    var dt = root.getAttribute('data-theme');
+    if (dt === 'light' || dt === 'dark') return dt;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function updateThemeBtn(){
+    if (!tbtn) return;
+    var dark = currentTheme() === 'dark';
+    tbtn.textContent = dark ? '☀ 浅色' : '☾ 深色';
+    tbtn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+  }
+  updateThemeBtn();
+  if (tbtn) tbtn.addEventListener('click', function(){
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('ai-digest-theme', next); } catch(e){}
+    updateThemeBtn();
+  });
+
+  // Search & quick filter
+  var q = document.getElementById('q');
+  var fbtns = Array.prototype.slice.call(document.querySelectorAll('.fbtn'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('article.item'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section.sec'));
+  var matchCnt = document.getElementById('matchCnt');
+  var fclear = document.getElementById('fclear');
+  var empty = document.getElementById('emptyState');
+  var activeFilter = 'all';
+  var total = items.length;
+
+  function applyFilter(){
+    var kw = (q ? q.value : '').trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function(el){
+      var ok = true;
+      if (activeFilter === 'colab') ok = el.getAttribute('data-colab') === '1';
+      else if (activeFilter === 'open') ok = el.getAttribute('data-open') === '1';
+      else if (activeFilter === 'uncensored') ok = el.getAttribute('data-uncensored') === '1';
+      if (ok && kw) {
+        var hay = el.getAttribute('data-search') || '';
+        ok = kw.split(/\s+/).every(function(tok){ return hay.indexOf(tok) !== -1; });
+      }
+      el.classList.toggle('hidden', !ok);
+      if (ok) shown++;
+    });
+    secs.forEach(function(s){
+      var vis = s.querySelectorAll('article.item:not(.hidden)').length;
+      s.classList.toggle('hidden', vis === 0);
+    });
+    if (matchCnt) matchCnt.textContent = '显示 ' + shown + ' / ' + total + ' 条';
+    var filtered = activeFilter !== 'all' || kw.length > 0;
+    if (fclear) fclear.classList.toggle('show', filtered);
+    if (empty) empty.classList.toggle('show', shown === 0);
+  }
+  fbtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      activeFilter = b.getAttribute('data-f') || 'all';
+      fbtns.forEach(function(x){ x.classList.toggle('on', x === b); });
+      applyFilter();
+    });
+  });
+  if (q) q.addEventListener('input', applyFilter);
+  if (fclear) fclear.addEventListener('click', function(){
+    activeFilter = 'all';
+    if (q) q.value = '';
+    fbtns.forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-f') === 'all'); });
+    applyFilter();
+  });
+
+  // Back to top
+  var bt = document.getElementById('backTop');
+  function syncBt(){
+    if (!bt) return;
+    bt.classList.toggle('show', window.scrollY > 480);
+  }
+  window.addEventListener('scroll', syncBt, {passive: true});
+  if (bt) bt.addEventListener('click', function(){ window.scrollTo({top: 0, behavior: 'smooth'}); });
+})();
+</script></body></html>
