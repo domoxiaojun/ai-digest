@@ -1,8 +1,8 @@
-<!doctype html><html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090B">
 <meta name="color-scheme" content="dark light"><meta name="referrer" content="no-referrer-when-downgrade">
 <meta name="description" content="覆盖范围：12 月 24 日上午至 25 日上午（新加坡时间；含少量 12 月 23 日晚间发布并经核实的重点更新）。本期参考了 Latent Space/AINews、Simon Willison&#x27;s Weblog、Hacker News、Hugging Face Daily Papers、MarkTechPost、daily.dev、Ahead of AI、TLDR AI、Hugging Face、Civitai、GitHub 与 X 等来源，优先核实并链接原始发布页。">
 <meta property="og:type" content="website"><meta property="og:title" content="AI 简报 · 2026-12-25（周五）"><meta property="og:description" content="覆盖范围：12 月 24 日上午至 25 日上午（新加坡时间；含少量 12 月 23 日晚间发布并经核实的重点更新）。本期参考了 Latent Space/AINews、Simon Willison&#x27;s Weblog、Hacker News、Hugging Face Daily Papers、MarkTechPost、daily.dev、Ahead of AI、TLDR AI、Hugging Face、Civitai、GitHub 与 X 等来源，优先核实并链接原始发布页。">
-<title>AI 简报 · 2026-12-25（周五）</title><script>(function(){var t='dark';try{if(localStorage.getItem('ai-digest-theme')==='light')t='light';}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script><style>
+<title>AI 简报 · 2026-12-25（周五）</title><script>(function(){var t='dark';try{if(localStorage.getItem('ai-digest-theme')==='light')t='light';}catch(e){}document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#F8F9FA':'#09090B');})();</script><style>
 :root{
   color-scheme:dark;
   --bg:#09090B;
@@ -22,7 +22,7 @@
   --eval-bg:rgba(255,255,255,0.025);
   --ok:#34D399;
   --ok-soft:rgba(52,211,153,0.10);
-  --sticky:rgba(9,9,11,0.88);
+  --sticky:rgba(9,9,11,0.94);
   --media-bg:#0c0d11;
   --shadow:0 1px 2px rgba(0,0,0,0.3), 0 12px 32px -20px rgba(0,0,0,0.6);
   --sans:'Inter','PingFang SC','Hiragino Sans GB','Noto Sans SC','Noto Sans CJK SC',-apple-system,BlinkMacSystemFont,sans-serif;
@@ -47,7 +47,7 @@
   --eval-bg:rgba(0,0,0,0.018);
   --ok:#059669;
   --ok-soft:rgba(5,150,105,0.08);
-  --sticky:rgba(248,249,250,0.9);
+  --sticky:rgba(248,249,250,0.94);
   --media-bg:#F1F2F4;
   --shadow:0 1px 2px rgba(0,0,0,0.03), 0 10px 28px -22px rgba(0,0,0,0.18);
 }
@@ -87,17 +87,20 @@ h1 .day{white-space:nowrap}
 .metrics b{color:var(--fg);font-weight:600;margin-right:5px}
 .metrics .ok b{color:var(--ok)}
 
-/* sticky bar */
-.sticky{position:sticky;top:0;z-index:20;background:var(--sticky);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.sticky-in{display:flex;align-items:center;gap:20px;min-height:60px}
-.jumps{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;-webkit-overflow-scrolling:touch}
+/* sticky section bar: only the six section links stay pinned */
+.sticky{position:sticky;top:0;z-index:100;background:var(--sticky);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.sticky.is-stuck::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:160px;background:var(--bg);pointer-events:none}
+.jumps{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0;-webkit-overflow-scrolling:touch;max-width:1180px;margin:0 auto;min-height:48px;padding-block:7px;padding-left:max(32px, env(safe-area-inset-left));padding-right:max(32px, env(safe-area-inset-right));scroll-padding-inline:32px}
 .jumps::-webkit-scrollbar{display:none}
-.jumps a{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 11px;border-radius:8px;text-decoration:none;color:var(--body);font-size:13.5px;white-space:nowrap;transition:color .2s,background .2s}
-.jumps a:first-child{margin-left:-11px}
+.jumps a{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:8px;text-decoration:none;color:var(--body);font-size:13.5px;white-space:nowrap;transition:color .2s,background .2s}
+.jumps a:first-child{padding-left:0}
 .jumps a:hover{color:var(--fg);background:var(--card-h)}
 .jumps a .i{font-family:var(--mono);font-size:11.5px;color:var(--mut)}
 .jumps a:hover .i{color:var(--accent)}
-.tools{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+/* non-sticky search + filters, below the hero */
+.toolbar{padding-top:22px;padding-bottom:4px}
+.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
 .search{position:relative;display:flex;align-items:center}
 .search svg{position:absolute;left:11px;width:14px;height:14px;stroke:var(--mut);fill:none;stroke-width:1.8;pointer-events:none}
 .search input{width:210px;height:34px;padding:0 12px 0 32px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:13.5px;outline:none;transition:border-color .2s,width .2s}
@@ -198,10 +201,8 @@ footer.site a:hover{color:var(--accent)}
 #backTop:hover{color:var(--fg);border-color:var(--line-h)}
 
 @media (max-width:1100px){
-  .sticky-in{flex-wrap:wrap;gap:0;padding:8px 0 10px}
-  .jumps{flex:1 1 100%;padding:2px 0 6px}
-  .tools{flex:1 1 100%;flex-wrap:wrap}
-  .search{flex:1 1 200px}
+  .tools{flex-wrap:wrap}
+  .search{flex:1 1 220px}
   .search input{width:100%}
   .fmeta{margin-left:auto}
 }
@@ -230,8 +231,12 @@ footer.site a:hover{color:var(--accent)}
   .item h3{font-size:17.5px}
   .sum{font-size:14.75px}
   h1{font-size:30px}
-  .sticky-in{padding:6px 0 8px}
-  .tools{gap:8px}
+  .jumps{min-height:46px;padding-block:6px;padding-left:max(16px, env(safe-area-inset-left));padding-right:max(16px, env(safe-area-inset-right));scroll-padding-inline:16px}
+  .toolbar{padding-top:16px;padding-bottom:2px}
+  .tools{gap:10px}
+  .search{flex:1 1 100%}
+  .search input{width:100%}
+  .filters{flex:1 1 auto}
   .filters{overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0}
   .filters::-webkit-scrollbar{display:none}
   .foot{align-items:flex-start}
@@ -249,8 +254,10 @@ footer.site a:hover{color:var(--accent)}
 <p class="sub">覆盖范围：12 月 24 日上午至 25 日上午（新加坡时间；含少量 12 月 23 日晚间发布并经核实的重点更新）。本期参考了 Latent Space/AINews、Simon Willison&#x27;s Weblog、Hacker News、Hugging Face Daily Papers、MarkTechPost、daily.dev、Ahead of AI、TLDR AI、Hugging Face、Civitai、GitHub 与 X 等来源，优先核实并链接原始发布页。</p>
 <p class="metrics"><span><b>23</b>条精选</span><span class="ok"><b>12</b>条 Colab 可跑</span><span><b>6</b>个板块</span></p>
 </div>
-<div class="sticky" id="stickyBar"><div class="wrap sticky-in">
+<div class="sticky" id="stickyBar">
 <nav class="jumps" aria-label="板块导航"><a href="#s0"><span class="i">01</span>前沿动态</a><a href="#s1"><span class="i">02</span>开源模型</a><a href="#s2"><span class="i">03</span>生图视频</a><a href="#s3"><span class="i">04</span>语音与 RAG</a><a href="#s4"><span class="i">05</span>无审查消融</a><a href="#s5"><span class="i">06</span>Coding Agent</a></nav>
+</div>
+<div class="toolbar wrap">
 <div class="tools">
 <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" placeholder="搜索模型、关键词、来源…" aria-label="搜索简报条目"></div>
 <div class="filters" role="group" aria-label="快捷筛选">
@@ -261,7 +268,7 @@ footer.site a:hover{color:var(--accent)}
 </div>
 <div class="fmeta"><span id="matchCnt">23 / 23</span><button type="button" class="fclear" id="fclear">清空</button></div>
 </div>
-</div></div>
+</div>
 <main class="wrap"><section class="sec" id="s0"><div class="sechead"><span class="idx">01</span><h2>AI 前沿动态</h2><span class="cnt">6 条</span></div>
 <div class="list"><article class="item lead has-media" data-colab="0" data-open="0" data-uncensored="0" data-search="openai 发布原生音频生成模型并公开 sound system card，同步上线 chatgpt 与 codex openai 推出专用文本生音频模型并公布安全系统卡，已在 chatgpt 与 codex 中上线，支持按文字描述及时间轴生成音效、环境音、器乐和语音（暂不支持编辑已有音频）；同期 codex cli 社区热议模型在未调用 sound 插件时拒绝直接编写 midi 或乐谱代码。 原生音频生成补齐了游戏、视频与动画配音链路，但与 codex 纯代码作曲的策略边界仍待官方进一步厘清。 ai 前沿动态 colab：仅 api/云端 音频生成 闭源旗舰 openai sound system card codex issue #70477">
 <a class="mlink" href="https://deploymentsafety.openai.com/sound"><div class="media"><img class="bg" src="assets/2026-12-25/item-01.webp" alt="" aria-hidden="true" loading="eager" fetchpriority="high"><img class="fg" src="assets/2026-12-25/item-01.webp" alt="OpenAI 发布原生音频生成模型并公开 Sound System Card，同步上线 ChatGPT 与 Codex" width="1200" height="675" loading="eager" fetchpriority="high"><span class="credit">图源 · deploymentsafety.openai.com</span></div></a>
@@ -467,6 +474,14 @@ footer.site a:hover{color:var(--accent)}
   window.addEventListener('resize', syncOffset);
   window.addEventListener('load', syncOffset);
   if (typeof ResizeObserver !== 'undefined' && bar) new ResizeObserver(syncOffset).observe(bar);
+  function syncStuck(){
+    if (!bar) return;
+    var stuck = window.scrollY > 0 && bar.getBoundingClientRect().top <= 0.5;
+    bar.classList.toggle('is-stuck', stuck);
+  }
+  syncStuck();
+  window.addEventListener('scroll', syncStuck, {passive:true});
+  window.addEventListener('resize', syncStuck);
 
   var tbtn = document.getElementById('themeBtn');
   function cur(){ return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
@@ -476,6 +491,8 @@ footer.site a:hover{color:var(--accent)}
     var lbl = tbtn.querySelector('.lbl');
     if (lbl) lbl.textContent = light ? '深色' : '浅色';
     tbtn.setAttribute('aria-label', light ? '切换到深色模式' : '切换到浅色模式');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', light ? '#F8F9FA' : '#09090B');
   }
   syncTheme();
   if (tbtn) tbtn.addEventListener('click', function(){
