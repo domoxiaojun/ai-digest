@@ -1,83 +1,88 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark"><meta name="description" content="AI 简报往期归档列表">
-<title>往期归档 · AI 简报</title><style>
-:root{--bg:#f7f6f3;--paper:#ffffff;--ink:#1c1b19;--mut:#6b6760;--line:#e6e2da;--link:#1d4ed8;--shadow:0 1px 2px rgba(20,16,8,.04),0 8px 24px -16px rgba(20,16,8,.16)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101114;--paper:#181a1f;--ink:#eceae5;--mut:#a19c93;--line:#2a2d34;--link:#8ab4ff;--shadow:0 1px 2px rgba(0,0,0,.35)}}
-:root[data-theme="dark"]{--bg:#101114;--paper:#181a1f;--ink:#eceae5;--mut:#a19c93;--line:#2a2d34;--link:#8ab4ff;--shadow:0 1px 2px rgba(0,0,0,.35)}
+<!doctype html><html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light"><meta name="description" content="AI 简报往期归档列表">
+<title>往期归档 · AI 简报</title><script>(function(){var t='dark';try{if(localStorage.getItem('ai-digest-theme')==='light')t='light';}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script><style>
+:root{color-scheme:dark;--bg:#09090B;--ambient:radial-gradient(ellipse 80% 40% at 50% -10%, rgba(56,189,248,0.08), transparent);--card:#111216;--card-h:#15171E;--line:rgba(255,255,255,0.075);--line-h:rgba(255,255,255,0.15);--spec:inset 0 1px 0 rgba(255,255,255,0.04);--fg:#F4F4F5;--body:#B4B4BC;--mut:#71717A;--accent:#38BDF8;--accent-2:#60A5FA;--accent-soft:rgba(56,189,248,0.10);--shadow:0 1px 2px rgba(0,0,0,0.3),0 12px 32px -20px rgba(0,0,0,0.6)}
+:root[data-theme="light"]{color-scheme:light;--bg:#F8F9FA;--ambient:radial-gradient(ellipse 80% 40% at 50% -10%, rgba(37,99,235,0.06), transparent);--card:#FFFFFF;--card-h:#FFFFFF;--line:rgba(0,0,0,0.07);--line-h:rgba(0,0,0,0.14);--spec:inset 0 1px 0 rgba(255,255,255,0.6);--fg:#09090B;--body:#3F3F46;--mut:#71717A;--accent:#2563EB;--accent-2:#2563EB;--accent-soft:rgba(37,99,235,0.07);--shadow:0 1px 2px rgba(0,0,0,0.03),0 10px 28px -22px rgba(0,0,0,0.18)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:900px;margin:0 auto;padding:0 28px}
-.serif{font-family:"Noto Serif CJK SC","Songti SC","STSong",serif}
-header.top{padding:44px 0 28px;border-bottom:1px solid var(--line)}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
-.eyebrow{font-size:12.5px;letter-spacing:.22em;color:var(--mut);text-transform:uppercase;margin:0}
-.top-actions{display:flex;align-items:center;gap:8px}
-.act-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13.5px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;cursor:pointer}
-.act-btn:hover{border-color:var(--link);color:var(--link)}
-h1{font-weight:900;font-size:clamp(30px,4.5vw,44px);margin:0}
-.sub{margin:10px 0 0;color:var(--mut);font-size:15px}
-.ar-list{display:grid;gap:18px;padding:32px 0 64px}
-.ar-card{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 26px;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
-.ar-card:hover{border-color:var(--link);transform:translateY(-1px)}
-.ar-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-bottom:8px}
-.ar-id{font-weight:700;color:var(--link);font-variant-numeric:tabular-nums}
-.ar-badge{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--link);color:#fff}
-:root[data-theme="dark"] .ar-badge{color:#0b1220}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ar-badge{color:#0b1220}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 'Inter','PingFang SC','Hiragino Sans GB','Noto Sans SC','Noto Sans CJK SC',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;position:relative}
+body::before{content:"";position:absolute;inset:0 0 auto 0;height:520px;background:var(--ambient);pointer-events:none}
+body>*{position:relative}
+.wrap{max-width:960px;margin:0 auto;padding:0 32px}
+.topbar{padding:22px 0 0}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:'JetBrains Mono','SF Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;letter-spacing:.16em;color:var(--fg);font-weight:600}
+.brand .mark{width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,var(--accent),var(--accent-2));position:relative}
+.brand .mark::after{content:"";position:absolute;inset:5px;border-radius:2px;background:var(--bg);opacity:.85}
+.brand .ver{font-weight:400;letter-spacing:.06em;color:var(--mut);font-size:12px;padding-left:10px;border-left:1px solid var(--line)}
+.actions{display:flex;align-items:center;gap:6px}
+.act{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--body);font:inherit;font-size:13.5px;text-decoration:none;cursor:pointer;transition:color .2s,background .2s,border-color .2s}
+.act:hover{color:var(--fg);background:var(--card);border-color:var(--line)}
+.act svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme="light"] .ic-sun{display:none}
+:root:not([data-theme="light"]) .ic-moon{display:none}
+.hero{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{margin:0 0 18px;font-family:'JetBrains Mono','SF Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}
+h1{margin:0;font-weight:650;font-size:clamp(30px,4.2vw,42px);line-height:1.15;letter-spacing:-0.025em}
+.sub{margin:16px 0 0;color:var(--mut);font-size:14.5px;line-height:1.8}
+.ar-list{display:grid;gap:16px;padding:40px 0 80px}
+.ar-card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 28px;box-shadow:var(--spec),var(--shadow);transition:border-color .2s,background .2s}
+.ar-card:hover{border-color:var(--line-h);background:var(--card-h)}
+.ar-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:'JetBrains Mono','SF Mono',ui-monospace,monospace;font-size:12.5px;color:var(--mut);margin-bottom:10px}
+.ar-id{color:var(--accent);letter-spacing:.04em}
+.ar-badge{font-family:'Inter','PingFang SC','Noto Sans SC',sans-serif;font-size:11.5px;padding:1px 8px;border-radius:5px;background:var(--accent-soft);color:var(--accent)}
 .ar-meta{margin-left:auto}
-.ar-card h2{margin:0 0 8px;font-size:21px;font-weight:800;line-height:1.35}
-.ar-sub{margin:0 0 12px;font-size:14.5px;color:var(--mut);line-height:1.65}
-.ar-go{font-size:14px;font-weight:700;color:var(--link)}
-@media (max-width:600px){.wrap{padding:0 16px}.ar-card{padding:18px}.ar-meta{margin-left:0}}
+.ar-card h2{margin:0 0 8px;font-size:19px;font-weight:600;line-height:1.4;letter-spacing:-0.01em}
+.ar-sub{margin:0 0 14px;font-size:14px;color:var(--mut);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ar-go{font-size:13.5px;color:var(--body)}
+.ar-card:hover .ar-go{color:var(--accent)}
+@media (max-width:640px){.wrap{padding:0 16px}.hero{padding:40px 0 28px}.ar-card{padding:20px}.ar-meta{margin-left:0}.brand .ver{display:none}}
 </style></head><body>
-<header class="top wrap"><div class="topbar"><p class="eyebrow">News · Archive</p>
-<div class="top-actions"><a class="act-btn" href="index.html">← 返回最新一期</a><button type="button" class="act-btn" id="themeBtn">☾ 深色</button></div></div>
-<h1 class="serif">AI 简报 · 往期归档</h1>
-<p class="sub">共收录 9 期，点击任意一期即可阅读完整内容。</p></header>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>AI DIGEST<span class="ver">ARCHIVE</span></a>
+<div class="actions"><a class="act" href="index.html">← 返回最新一期</a><button type="button" class="act" id="themeBtn" aria-label="切换到浅色模式"><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="lbl">浅色</span></button></div></div></header>
+<div class="hero wrap"><p class="eyebrow">Archive</p><h1>AI 简报 · 往期归档</h1>
+<p class="sub">共收录 9 期，点击任意一期即可阅读完整内容。</p></div>
 <main class="wrap"><div class="ar-list"><a class="ar-card" href="index.html">
-<div class="ar-top"><span class="ar-id">2026-12-25</span><span class="ar-badge">最新</span><span class="ar-meta">共 23 条 · HTML 76 KB</span></div>
-<h2 class="serif">AI 简报 · 2026-12-25（周五）</h2>
+<div class="ar-top"><span class="ar-id">2026-12-25</span><span class="ar-badge">最新</span><span class="ar-meta">共 23 条</span></div>
+<h2>AI 简报 · 2026-12-25（周五）</h2>
 <p class="ar-sub">覆盖范围：12 月 24 日上午至 25 日上午（新加坡时间；含少量 12 月 23 日晚间发布并经核实的重点更新）。本期参考了 Latent Space/AINews、Simon Willison&#x27;s Weblog、Hacker News、Hugging Face Daily </p>
-<span class="ar-go">打开本期简报 →</span></a><a class="ar-card" href="2026-12-24.html">
-<div class="ar-top"><span class="ar-id">2026-12-24</span><span class="ar-meta">共 22 条 · HTML 75 KB</span></div>
-<h2 class="serif">AI 简报 · 2026-12-24（周四）</h2>
+<span class="ar-go">打开本期简报 <span aria-hidden="true">→</span></span></a><a class="ar-card" href="2026-12-24.html">
+<div class="ar-top"><span class="ar-id">2026-12-24</span><span class="ar-meta">共 22 条</span></div>
+<h2>AI 简报 · 2026-12-24（周四）</h2>
 <p class="ar-sub">覆盖范围：12 月 23 日上午至 24 日上午（新加坡时间；含少量 12 月 22 日晚间发布并经核实的重点更新）。本期参考了 Latent Space/AINews、Simon Willison&#x27;s Weblog、Hacker News、Hugging Face Daily </p>
-<span class="ar-go">打开本期简报 →</span></a><a class="ar-card" href="2026-12-23.html">
-<div class="ar-top"><span class="ar-id">2026-12-23</span><span class="ar-meta">共 23 条 · HTML 78 KB</span></div>
-<h2 class="serif">AI 简报 · 2026-12-23（周三）</h2>
+<span class="ar-go">打开本期简报 <span aria-hidden="true">→</span></span></a><a class="ar-card" href="2026-12-23.html">
+<div class="ar-top"><span class="ar-id">2026-12-23</span><span class="ar-meta">共 23 条</span></div>
+<h2>AI 简报 · 2026-12-23（周三）</h2>
 <p class="ar-sub">覆盖范围：12 月 22 日上午至 23 日上午（新加坡时间）。本期参考了 Latent Space/AINews、Simon Willison&#x27;s Weblog、Hacker News、Hugging Face Daily Papers、MarkTechPost、daily.d</p>
-<span class="ar-go">打开本期简报 →</span></a><a class="ar-card" href="2026-12-22.html">
-<div class="ar-top"><span class="ar-id">2026-12-22</span><span class="ar-meta">共 24 条 · HTML 84 KB</span></div>
-<h2 class="serif">AI 简报 · 2026-12-22（周二）</h2>
+<span class="ar-go">打开本期简报 <span aria-hidden="true">→</span></span></a><a class="ar-card" href="2026-12-22.html">
+<div class="ar-top"><span class="ar-id">2026-12-22</span><span class="ar-meta">共 24 条</span></div>
+<h2>AI 简报 · 2026-12-22（周二）</h2>
 <p class="ar-sub">覆盖范围：12 月 21 日上午至 22 日上午（新加坡时间），另补录若干 12 月 15–20 日在社区持续发酵、本期首次收录的高价值开源模型、论文与工具。本期参考了 Latent Space/AINews、Simon Willison&#x27;s Weblog、Hacker News</p>
-<span class="ar-go">打开本期简报 →</span></a><a class="ar-card" href="2026-12-21.html">
-<div class="ar-top"><span class="ar-id">2026-12-21</span><span class="ar-meta">共 23 条 · HTML 82 KB</span></div>
-<h2 class="serif">AI 简报 · 2026-12-21（周一）</h2>
+<span class="ar-go">打开本期简报 <span aria-hidden="true">→</span></span></a><a class="ar-card" href="2026-12-21.html">
+<div class="ar-top"><span class="ar-id">2026-12-21</span><span class="ar-meta">共 23 条</span></div>
+<h2>AI 简报 · 2026-12-21（周一）</h2>
 <p class="ar-sub">覆盖范围：12 月 20 日上午至 21 日上午（新加坡时间），另补录若干 12 月 18–19 日晚间及周末持续发酵的高价值开源发布与论文。本期参考了 Latent Space/AINews、Simon Willison&#x27;s Weblog、Hacker News、Hugging</p>
-<span class="ar-go">打开本期简报 →</span></a><a class="ar-card" href="2026-12-20.html">
-<div class="ar-top"><span class="ar-id">2026-12-20</span><span class="ar-meta">共 20 条 · HTML 71 KB</span></div>
-<h2 class="serif">AI 简报 · 2026-12-20（周日）</h2>
+<span class="ar-go">打开本期简报 <span aria-hidden="true">→</span></span></a><a class="ar-card" href="2026-12-20.html">
+<div class="ar-top"><span class="ar-id">2026-12-20</span><span class="ar-meta">共 20 条</span></div>
+<h2>AI 简报 · 2026-12-20（周日）</h2>
 <p class="ar-sub">覆盖范围：12 月 19 日上午至 20 日上午（新加坡时间），另补录若干 12 月 18 日晚间（及 1 条 12 月 17 日首发、19 日发酵）的高价值发布与论文。本期参考了 Latent Space/AINews、Simon Willison&#x27;s Weblog、Hacke</p>
-<span class="ar-go">打开本期简报 →</span></a><a class="ar-card" href="2026-12-19-am.html">
-<div class="ar-top"><span class="ar-id">2026-12-19-am</span><span class="ar-meta">共 26 条 · HTML 80 KB</span></div>
-<h2 class="serif">AI 简报 · 2026-12-19（周六）</h2>
+<span class="ar-go">打开本期简报 <span aria-hidden="true">→</span></span></a><a class="ar-card" href="2026-12-19-am.html">
+<div class="ar-top"><span class="ar-id">2026-12-19-am</span><span class="ar-meta">共 26 条</span></div>
+<h2>AI 简报 · 2026-12-19（周六）</h2>
 <p class="ar-sub">覆盖范围：12 月 18 日下午至 19 日上午（新加坡时间），另补录 6 条 12 月 17 日晚间高价值发布与论文。本期参考了 Latent Space/AINews、Simon Willison&#x27;s Weblog、Hacker News、Hugging Face Daily</p>
-<span class="ar-go">打开本期简报 →</span></a><a class="ar-card" href="2026-12-18-v4.html">
-<div class="ar-top"><span class="ar-id">2026-12-18-v4</span><span class="ar-meta">共 66 条 · HTML 5368 KB</span></div>
-<h2 class="serif">AI 简报 · 2026-12-18（周五）</h2>
+<span class="ar-go">打开本期简报 <span aria-hidden="true">→</span></span></a><a class="ar-card" href="2026-12-18-v4.html">
+<div class="ar-top"><span class="ar-id">2026-12-18-v4</span><span class="ar-meta">共 66 条</span></div>
+<h2>AI 简报 · 2026-12-18（周五）</h2>
 <p class="ar-sub">覆盖范围：约 12 月 15 日到 18 日下午（新加坡时间）。本期参考了 Latent Space/AINews、Hacker News、Hugging Face Daily Papers、MarkTechPost、TLDR AI 等来源。每条都标了日期，点标题或「查看原文」可</p>
-<span class="ar-go">打开本期简报 →</span></a><a class="ar-card" href="2026-12-18.html">
-<div class="ar-top"><span class="ar-id">2026-12-18</span><span class="ar-meta">共 45 条 · HTML 3228 KB</span></div>
-<h2 class="serif">AI 简报 · 2026-12-18（周五）</h2>
+<span class="ar-go">打开本期简报 <span aria-hidden="true">→</span></span></a><a class="ar-card" href="2026-12-18.html">
+<div class="ar-top"><span class="ar-id">2026-12-18</span><span class="ar-meta">共 45 条</span></div>
+<h2>AI 简报 · 2026-12-18（周五）</h2>
 <p class="ar-sub">覆盖范围：约 12 月 15 日到 18 日上午（新加坡时间）。每条都标了日期，点标题或「查看原文」可打开来源页面。</p>
-<span class="ar-go">打开本期简报 →</span></a></div></main>
+<span class="ar-go">打开本期简报 <span aria-hidden="true">→</span></span></a></div></main>
 <script>
 (function(){
-  var root=document.documentElement,btn=document.getElementById('themeBtn'),saved=null;
-  try{saved=localStorage.getItem('ai-digest-theme')}catch(e){}
-  if(saved==='light'||saved==='dark')root.setAttribute('data-theme',saved);
-  function cur(){var d=root.getAttribute('data-theme');if(d==='light'||d==='dark')return d;return window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';}
-  function sync(){if(btn)btn.textContent=cur()==='dark'?'☀ 浅色':'☾ 深色';}
+  var root=document.documentElement,btn=document.getElementById('themeBtn');
+  function cur(){return root.getAttribute('data-theme')==='light'?'light':'dark';}
+  function sync(){if(!btn)return;var l=cur()==='light';var s=btn.querySelector('.lbl');if(s)s.textContent=l?'深色':'浅色';btn.setAttribute('aria-label',l?'切换到深色模式':'切换到浅色模式');}
   sync();
   if(btn)btn.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('ai-digest-theme',n)}catch(e){}sync();});
 })();
