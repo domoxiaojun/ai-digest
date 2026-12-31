@@ -252,7 +252,7 @@ footer.site a:hover{color:var(--accent)}
 <p class="eyebrow">Daily AI Briefing</p>
 <h1>AI 简报 <span class="wd">·</span> 2026-12-31 <span class="wd day">（周四）</span></h1>
 <p class="sub">覆盖范围：12 月 30 日上午至 12 月 31 日上午（新加坡时间），另补录 12 月 28–29 日上线但在 12 月 30 日登上 TLDR AI、Hugging Face Daily Papers 或科技媒体的重点更新（ByteDance SeedWorld 1.0 Preview、vLLM-Router Agent-Aware Scheduling、Cast、MnemBound）。参考来源包括官方博客与文档、Latent Space、Simon Willison&#x27;s Weblog、Hacker News、Hugging Face Daily Papers 与 trending、MarkTechPost、TLDR AI、Ahead of AI、daily.dev、Reddit（r/LocalLLaMA、r/StableDiffusion、r/comfyui、r/MachineLearning、r/singularity）、Civitai、GitHub 发布与 X 公开帖子。Ahead of AI、Simon Willison&#x27;s Weblog 与 daily.dev 在本时段无未收录的新模型发布。</p>
-<p class="metrics"><span><b>19</b>条精选</span><span class="ok"><b>8</b>条 Colab 可跑</span><span><b>6</b>个板块</span></p>
+<p class="metrics"><span><b>18</b>条精选</span><span class="ok"><b>8</b>条 Colab 可跑</span><span><b>6</b>个板块</span></p>
 </div>
 <div class="sticky" id="stickyBar">
 <nav class="jumps" aria-label="板块导航"><a href="#s0"><span class="i">01</span>前沿动态</a><a href="#s1"><span class="i">02</span>开源模型</a><a href="#s2"><span class="i">03</span>生图视频</a><a href="#s3"><span class="i">04</span>语音与 RAG</a><a href="#s4"><span class="i">05</span>无审查消融</a><a href="#s5"><span class="i">06</span>Coding Agent</a></nav>
@@ -266,7 +266,7 @@ footer.site a:hover{color:var(--accent)}
 <button type="button" class="fbtn" data-f="open">开源权重</button>
 <button type="button" class="fbtn" data-f="uncensored">无审查/消融</button>
 </div>
-<div class="fmeta"><span id="matchCnt">19 / 19</span><button type="button" class="fclear" id="fclear">清空</button></div>
+<div class="fmeta"><span id="matchCnt">18 / 18</span><button type="button" class="fclear" id="fclear">清空</button></div>
 </div>
 </div>
 <main class="wrap"><section class="sec" id="s0"><div class="sechead"><span class="idx">01</span><h2>AI 前沿动态</h2><span class="cnt">5 条</span></div>
@@ -311,14 +311,14 @@ footer.site a:hover{color:var(--accent)}
 <div class="eval"><span class="eval-lbl">评估</span><p class="eval-txt">近期用 Opus 5.6 跑自动化重构或长链路 Coding Agent 时务必开启 diff 审阅与单元测试，谨防模型擅自“安全改写”业务逻辑。</p></div>
 <div class="foot"><div class="foot-l"><span class="colab none"><i aria-hidden="true"></i>仅 API/云端</span></div><div class="foot-r"><a class="src" href="https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now">The Verge<span aria-hidden="true">↗</span></a><a class="src" href="https://news.ycombinator.com/item?id=51114459">Hacker News<span aria-hidden="true">↗</span></a></div></div>
 </div></article></div></section><section class="sec" id="s1"><div class="sechead"><span class="idx">02</span><h2>开源文字和推理模型</h2><span class="cnt">3 条</span></div>
-<div class="list"><article class="item text-only" data-colab="1" data-open="1" data-uncensored="0" data-search="subfp4 实测：r/localllama 社区将 muse-glimmer-1.5-30b + 256k 上下文压进 10 gib 显存 r/localllama 热帖展示基于 subfp4 量化方案运行 meta 30b 级模型 muse-glimmer-1.5-30b，在 256k 超长上下文下仅占约 10 gib 显存，且在 5 项基准测试上保留了 nvfp4 96.6% 的性能。社区讨论认为这把 30b 长上下文推理拉进了单张消费级显卡与云端中端卡的可行区间。 10 gib 显存跑 30b + 256k 上下文非常适合 colab t4（16 gb）或 l4（24 gb）部署长文档任务，值得重点跟进其量化权重与推理内核落地。 开源文字和推理模型 colab：t4/l4 可跑 开源权重 量化压缩 长上下文 reddit r/localllama 原模型 hugging face">
+<div class="list"><article class="item text-only" data-colab="1" data-open="1" data-uncensored="0" data-search="subfp4 实测：r/localllama 社区将 muse-glimmer-1.5-30b + 256k 上下文压进 10 gib 显存 r/localllama 热帖展示基于 subfp4 量化方案运行 meta 30b 级模型 muse-glimmer-1.5-30b，在 256k 超长上下文下仅占约 10 gib 显存，且在 5 项基准测试上保留了 nvfp4 96.6% 的性能。社区讨论认为这把 30b 长上下文推理拉进了单张消费级显卡与云端中端卡的可行区间。 10 gib 显存跑 30b + 256k 上下文非常适合 colab t4（16 gb）或 l4（24 gb）部署长文档任务，值得重点跟进其量化权重与推理内核落地。 开源文字和推理模型 colab：t4/l4 可跑 开源权重 量化压缩 长上下文 reddit r/localllama">
 
 <div class="body">
 <div class="meta"><span class="dt">12-30</span><span class="colab mini ok"><i aria-hidden="true"></i>T4/L4 可跑</span></div>
 <h3><a class="tl" href="https://www.reddit.com/r/LocalLLaMA/comments/1yxffn1/subfp4_museglimmer1530b_at_256k_context_in_10_gib/">SubFP4 实测：r/LocalLLaMA 社区将 Muse-Glimmer-1.5-30B + 256K 上下文压进 10 GiB 显存</a></h3>
 <p class="sum">r/LocalLLaMA 热帖展示基于 SubFP4 量化方案运行 Meta 30B 级模型 Muse-Glimmer-1.5-30B，在 256K 超长上下文下仅占约 10 GiB 显存，且在 5 项基准测试上保留了 NVFP4 96.6% 的性能。社区讨论认为这把 30B 长上下文推理拉进了单张消费级显卡与云端中端卡的可行区间。</p>
 <div class="eval"><span class="eval-lbl">评估</span><p class="eval-txt">10 GiB 显存跑 30B + 256K 上下文非常适合 Colab T4（16 GB）或 L4（24 GB）部署长文档任务，值得重点跟进其量化权重与推理内核落地。</p></div>
-<div class="foot"><div class="foot-l"><span class="gtag">开源权重</span></div><div class="foot-r"><a class="src" href="https://www.reddit.com/r/LocalLLaMA/comments/1yxffn1/subfp4_museglimmer1530b_at_256k_context_in_10_gib/">Reddit r/LocalLLaMA<span aria-hidden="true">↗</span></a><a class="src" href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B">原模型 Hugging Face<span aria-hidden="true">↗</span></a></div></div>
+<div class="foot"><div class="foot-l"><span class="gtag">开源权重</span></div><div class="foot-r"><a class="src" href="https://www.reddit.com/r/LocalLLaMA/comments/1yxffn1/subfp4_museglimmer1530b_at_256k_context_in_10_gib/">Reddit r/LocalLLaMA<span aria-hidden="true">↗</span></a></div></div>
 </div></article><article class="item has-media" data-colab="0" data-open="0" data-uncensored="0" data-search="vllm-router 发布 agent-aware scheduling：针对多轮 agent 推理优化集群负载与前缀缓存复用 vllm-router 团队发表长文详解多轮 agent 推理中“95% 前缀缓存命中率仍排队近 20 秒”的瓶颈，并提出面向多轮会话的调度策略，通过协同平衡节点负载与跨轮次 kv 前缀复用，显著降低多并发 agent 延迟。 适合多卡集群部署高并发 agent 服务的团队参考，单卡 colab 个人体验一般用不到路由层调度。 开源文字和推理模型 colab：需多卡/大内存 推理优化 vllm agent vllm 官方博客">
 <a class="mlink" href="https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling"><div class="media"><img class="bg" src="assets/2026-12-31/item-07.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="assets/2026-12-31/item-07.webp" alt="vLLM-Router 发布 Agent-Aware Scheduling：针对多轮 Agent 推理优化集群负载与前缀缓存复用" width="960" height="523" loading="lazy" decoding="async"><span class="credit">图源 · vllm.ai</span></div></a>
 <div class="body">
@@ -402,25 +402,17 @@ footer.site a:hover{color:var(--accent)}
 <p class="sum">基于 unsloth/gpt-oss-20b-BF16（Apache-2.0）制作的无审查/消融 GGUF 版本，作者称在 mlabonne/harmful_behaviors 上将此前社区消融版约 20.0% 的拒答率降至 0.0%，同时保留 OpenAI 兼容工具调用能力，实测 Hugging Face 仓库中的 MXFP4_MOE.gguf 单文件体积为 12.11 GB。</p>
 <div class="eval"><span class="eval-lbl">评估</span><p class="eval-txt">12.11 GB 的 MXFP4 MoE 量化包可在 Colab T4（16 GB，需控制上下文）或 L4（24 GB）轻松跑通，且保留工具调用，比常见只顾去审查却破坏函数调用的消融版更实用。</p></div>
 <div class="foot"><div class="foot-l"><span class="gtag">开源权重</span><span class="gtag">无审查/消融</span></div><div class="foot-r"><a class="src" href="https://huggingface.co/malibu-tech/GPT-OSS-20B-Uncensored-Malibu-GGUF">Hugging Face<span aria-hidden="true">↗</span></a></div></div>
-</div></article></div></section><section class="sec" id="s5"><div class="sechead"><span class="idx">06</span><h2>Coding Agent 与开发工具</h2><span class="cnt">3 条</span></div>
-<div class="list"><article class="item has-media" data-colab="0" data-open="1" data-uncensored="0" data-search="google cloud 开源 spannercg：面向 coding agent 的代码图谱索引器与 mcp 服务 google cloud 开源 spannercg（v0.1.19），支持 34 种编程语言，通过 mcp 让 coding agent 直接查询代码依赖图谱而不是反复搜文件。cli 需 node.js 22.16+，图谱后端可跑在 spanner enterprise 或本地 docker 版 spanner omni（建议 4 vcpu / 16 gb ram）；官方自测最多减少 50% token 与 65% 工具调用，但早期外部实测在部分 django 任务上反而多耗 79% token。 大型单体仓库接入 mcp 代码图谱是清晰趋势，但当前版本仍偏早期且依赖 16 gb ram docker 后端，中小型项目直接用常规文件搜索可能更省 token。 coding agent 与开发工具 colab：桌面本地运行 开源权重 coding agent mcp github google cloud 官方博客 marktechpost">
-<a class="mlink" href="https://github.com/cloudspannerecosystem/spannercg"><div class="media"><img class="bg" src="assets/2026-12-31/item-17.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="assets/2026-12-31/item-17.webp" alt="Google Cloud 开源 SpannerCG：面向 Coding Agent 的代码图谱索引器与 MCP 服务" width="960" height="536" loading="lazy" decoding="async"><span class="credit">图源 · github.com</span></div></a>
-<div class="body">
-<div class="meta"><span class="dt">12-30</span></div>
-<h3><a class="tl" href="https://github.com/cloudspannerecosystem/spannercg">Google Cloud 开源 SpannerCG：面向 Coding Agent 的代码图谱索引器与 MCP 服务</a></h3>
-<p class="sum">Google Cloud 开源 SpannerCG（v0.1.19），支持 34 种编程语言，通过 MCP 让 Coding Agent 直接查询代码依赖图谱而不是反复搜文件。CLI 需 Node.js 22.16+，图谱后端可跑在 Spanner Enterprise 或本地 Docker 版 Spanner Omni（建议 4 vCPU / 16 GB RAM）；官方自测最多减少 50% Token 与 65% 工具调用，但早期外部实测在部分 Django 任务上反而多耗 79% Token。</p>
-<div class="eval"><span class="eval-lbl">评估</span><p class="eval-txt">大型单体仓库接入 MCP 代码图谱是清晰趋势，但当前版本仍偏早期且依赖 16 GB RAM Docker 后端，中小型项目直接用常规文件搜索可能更省 Token。</p></div>
-<div class="foot"><div class="foot-l"><span class="colab heavy"><i aria-hidden="true"></i>桌面本地运行</span><span class="gtag">开源权重</span></div><div class="foot-r"><a class="src" href="https://github.com/cloudspannerecosystem/spannercg">GitHub<span aria-hidden="true">↗</span></a><a class="src" href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner">Google Cloud 官方博客<span aria-hidden="true">↗</span></a><a class="src" href="https://www.marktechpost.com/2026/12/30/google-cloud-spannercg-code-graph-ai-coding-agents/">MarkTechPost<span aria-hidden="true">↗</span></a></div></div>
-</div></article><article class="item has-media" data-colab="0" data-open="0" data-uncensored="0" data-search="15 款主流 agent harness 横评：固定同一模型，不同框架单任务成本最高相差 4.1 倍 marktechpost 对比 15 款 coding agent 框架（其中 12 款开源，claude code、copilot cli 与 antigravity cli 闭源），结果显示 codex cli 以单任务 $0.94 及默认沙箱排名第一；跨 5 款模型时最贵框架是最便宜的 1.7 倍，固定单一模型时差距高达 4.1 倍，核心决定因素是执行步数而非初始系统提示词长度。 选 coding agent 工具时不能只看底层模型，框架的循环步数控制与工具设计直接决定账单高低。 coding agent 与开发工具 colab：不适用 coding agent 成本评测 harness marktechpost">
-<a class="mlink" href="https://www.marktechpost.com/2026/12/30/best-agent-harnesses-compared/"><div class="media pt"><img class="bg" src="assets/2026-12-31/item-18.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="assets/2026-12-31/item-18.webp" alt="15 款主流 Agent Harness 横评：固定同一模型，不同框架单任务成本最高相差 4.1 倍" width="960" height="800" loading="lazy" decoding="async"><span class="credit">图源 · marktechpost.com</span></div></a>
+</div></article></div></section><section class="sec" id="s5"><div class="sechead"><span class="idx">06</span><h2>Coding Agent 与开发工具</h2><span class="cnt">2 条</span></div>
+<div class="list"><article class="item has-media" data-colab="0" data-open="0" data-uncensored="0" data-search="15 款主流 agent harness 横评：固定同一模型，不同框架单任务成本最高相差 4.1 倍 marktechpost 对比 15 款 coding agent 框架（其中 12 款开源，claude code、copilot cli 与 antigravity cli 闭源），结果显示 codex cli 以单任务 $0.94 及默认沙箱排名第一；跨 5 款模型时最贵框架是最便宜的 1.7 倍，固定单一模型时差距高达 4.1 倍，核心决定因素是执行步数而非初始系统提示词长度。 选 coding agent 工具时不能只看底层模型，框架的循环步数控制与工具设计直接决定账单高低。 coding agent 与开发工具 colab：不适用 coding agent 成本评测 harness marktechpost">
+<a class="mlink" href="https://www.marktechpost.com/2026/12/30/best-agent-harnesses-compared/"><div class="media pt"><img class="bg" src="assets/2026-12-31/item-17.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="assets/2026-12-31/item-17.webp" alt="15 款主流 Agent Harness 横评：固定同一模型，不同框架单任务成本最高相差 4.1 倍" width="960" height="800" loading="lazy" decoding="async"><span class="credit">图源 · marktechpost.com</span></div></a>
 <div class="body">
 <div class="meta"><span class="dt">12-30</span></div>
 <h3><a class="tl" href="https://www.marktechpost.com/2026/12/30/best-agent-harnesses-compared/">15 款主流 Agent Harness 横评：固定同一模型，不同框架单任务成本最高相差 4.1 倍</a></h3>
 <p class="sum">MarkTechPost 对比 15 款 Coding Agent 框架（其中 12 款开源，Claude Code、Copilot CLI 与 Antigravity CLI 闭源），结果显示 Codex CLI 以单任务 $0.94 及默认沙箱排名第一；跨 5 款模型时最贵框架是最便宜的 1.7 倍，固定单一模型时差距高达 4.1 倍，核心决定因素是执行步数而非初始系统提示词长度。</p>
 <div class="eval"><span class="eval-lbl">评估</span><p class="eval-txt">选 Coding Agent 工具时不能只看底层模型，框架的循环步数控制与工具设计直接决定账单高低。</p></div>
 <div class="foot"><div class="foot-l"><span class="colab none"><i aria-hidden="true"></i>不适用</span></div><div class="foot-r"><a class="src" href="https://www.marktechpost.com/2026/12/30/best-agent-harnesses-compared/">MarkTechPost<span aria-hidden="true">↗</span></a></div></div>
-</div></article><article class="item wide has-media" data-colab="0" data-open="0" data-uncensored="0" data-search="latent space ainews：ai engineer europe 2027 核心工程主题汇总 ainews 结合 ai engineer europe 议题梳理了 2027 年 ai 工程主线，涵盖 coding agent 架构演进、mcp 生态、上下文工程以及安全边界等工程师一线实践。 适合快速浏览海外一线 ai 工程师对明年技术栈的共识，无部署门槛。 coding agent 与开发工具 colab：不适用 工程趋势 coding agent 上下文工程 latent space">
-<a class="mlink" href="https://latent.space/p/ainews-gemini-4-breach/"><div class="media"><img class="bg" src="assets/2026-12-31/item-19.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="assets/2026-12-31/item-19.webp" alt="Latent Space AINews：AI Engineer Europe 2027 核心工程主题汇总" width="960" height="504" loading="lazy" decoding="async"><span class="credit">图源 · latent.space</span></div></a>
+</div></article><article class="item has-media" data-colab="0" data-open="0" data-uncensored="0" data-search="latent space ainews：ai engineer europe 2027 核心工程主题汇总 ainews 结合 ai engineer europe 议题梳理了 2027 年 ai 工程主线，涵盖 coding agent 架构演进、mcp 生态、上下文工程以及安全边界等工程师一线实践。 适合快速浏览海外一线 ai 工程师对明年技术栈的共识，无部署门槛。 coding agent 与开发工具 colab：不适用 工程趋势 coding agent 上下文工程 latent space">
+<a class="mlink" href="https://latent.space/p/ainews-gemini-4-breach/"><div class="media"><img class="bg" src="assets/2026-12-31/item-18.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="assets/2026-12-31/item-18.webp" alt="Latent Space AINews：AI Engineer Europe 2027 核心工程主题汇总" width="960" height="504" loading="lazy" decoding="async"><span class="credit">图源 · latent.space</span></div></a>
 <div class="body">
 <div class="meta"><span class="dt">12-30</span></div>
 <h3><a class="tl" href="https://latent.space/p/ainews-gemini-4-breach/">Latent Space AINews：AI Engineer Europe 2027 核心工程主题汇总</a></h3>
@@ -428,7 +420,7 @@ footer.site a:hover{color:var(--accent)}
 <div class="eval"><span class="eval-lbl">评估</span><p class="eval-txt">适合快速浏览海外一线 AI 工程师对明年技术栈的共识，无部署门槛。</p></div>
 <div class="foot"><div class="foot-l"><span class="colab none"><i aria-hidden="true"></i>不适用</span></div><div class="foot-r"><a class="src" href="https://latent.space/p/ainews-gemini-4-breach/">Latent Space<span aria-hidden="true">↗</span></a></div></div>
 </div></article></div></section><div class="empty-state" id="emptyState">没有匹配的条目，试试切换筛选条件或清空关键词。</div></main>
-<footer class="site"><div class="wrap">共 19 条 · 由 News 整理 · 图片取自各条原文来源页面 · <a href="archive.html">查看往期归档</a></div></footer>
+<footer class="site"><div class="wrap">共 18 条 · 由 News 整理 · 图片取自各条原文来源页面 · <a href="archive.html">查看往期归档</a></div></footer>
 <button type="button" id="backTop" aria-label="返回顶部">↑ 顶部</button>
 <script>
 (function(){
